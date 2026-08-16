@@ -505,7 +505,7 @@ VWBT-9000、RipVIS、RipAID、NOAA CO-OPS 均为公开资源；项目内锁定�
 
 ## ChatGPT/GitHub 复核后的方法学修订（2026-08-16）
 
-- **I2 聚类显著**：相机-日 bootstrap（262 camera-days，5000 次）给出低潮−高潮 ΔBHI 95% CI **[0.105, 0.369]**（p≈0.0004）；日聚合 Spearman ρ=−0.042（p=0.43）——主张是 **三分位对比**，不是连续日尺度单调相关。详见 outputs/innovation/i2_cluster_significance.md。
+- **I2 聚类显著**：相机-日 bootstrap（262 camera-days，5000 次）给出低潮−高潮 ΔBHI 95% CI **[0.111, 0.369]**（bootstrap 区间不含 0；md 报告均值 Δ≈0.240）；日聚合 Spearman ρ=−0.042（p=0.43）——主张是 **三分位对比**，不是连续日尺度单调相关。详见 outputs/innovation/i2_cluster_significance.md。此前摘要中的 [0.105, 0.369] / p≈0.0004 为旧种子表述，以本仓库现有 `i2_cluster_significance.*` 为准。
 - **同日标签语义**：Currituck 0.270/0.231/0.186 是「该 UTC 日期出现过检测目录正例」的 clip 加权比例，**不是**瞬时离岸流发生率。
 - **融合措辞**：7 相机均值 ~58.4%（Horace 73.5%，tmmc 17.2%）相对锁定视频 54.21% 为 **描述性对照**（5 epoch vs 20 epoch），同预算消融 **待补充**。
 - **Sun et al. 2025 JGR Oceans**（doi:10.1029/2024JC022214）已核实并作为过程背景引用；不验证 BHI。
