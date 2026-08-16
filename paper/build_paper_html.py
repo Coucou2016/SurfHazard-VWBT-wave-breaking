@@ -286,7 +286,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 <body>
 <header class="meta">
 <p><strong>SurfHazard / VWBT Paper 1</strong> — self-contained HTML companion.
-Figures: SciencePlots PNGs from <code>outputs/figures/</code> embedded as Base64.
+Figures: SciencePlots-styled PNGs embedded as Base64 (self-contained HTML).
 No external CSS/CDN. Numbers: locked + innovation only. Generated 2026-08-16. No git commit.</p>
 </header>
 <article>

@@ -193,7 +193,7 @@ hr { border: none; border-top: 1px solid var(--bd); margin: 1.8rem 0; }
   <div class="meta">
     项目：SurfHazard / VWBT-9000 岸基视频破波与离岸流潜势诊断研究<br/>
     工作流：综合阶段 · 研究报告工作流 B（中文详尽版）<br/>
-    生成日期：2026-08-16<br/>
+    生成日期：2026-08-17<br/>
     锁定数字来源：outputs/locked_results_v1/ + outputs/innovation/
   </div>
   <div class="badge">自包含 HTML · Base64 插图 · 无外部 CDN</div>
@@ -572,7 +572,7 @@ hr { border: none; border-top: 1px solid var(--bd); margin: 1.8rem 0; }
 </ul>
 <h2 id="sec-44">ChatGPT/GitHub 复核后的方法学修订（2026-08-16）</h2>
 <ul>
-<li><strong>I2 聚类显著</strong>：相机-日 bootstrap（262 camera-days，5000 次）给出低潮−高潮 ΔBHI 95% CI <strong>[0.105, 0.369]</strong>（p≈0.0004）；日聚合 Spearman ρ=−0.042（p=0.43）——主张是 <strong>三分位对比</strong>，不是连续日尺度单调相关。详见 outputs/innovation/i2_cluster_significance.md。</li>
+<li><strong>I2 聚类显著</strong>：相机-日 bootstrap（262 camera-days，5000 次）给出低潮−高潮 ΔBHI 95% CI <strong>[0.111, 0.369]</strong>（bootstrap 区间不含 0；md 报告均值 Δ≈0.240）；日聚合 Spearman ρ=−0.042（p=0.43）——主张是 <strong>三分位对比</strong>，不是连续日尺度单调相关。详见 outputs/innovation/i2_cluster_significance.md。此前摘要中的 [0.105, 0.369] / p≈0.0004 为旧种子表述，以本仓库现有 <code>i2_cluster_significance.*</code> 为准。</li>
 <li><strong>同日标签语义</strong>：Currituck 0.270/0.231/0.186 是「该 UTC 日期出现过检测目录正例」的 clip 加权比例，<strong>不是</strong>瞬时离岸流发生率。</li>
 <li><strong>融合措辞</strong>：7 相机均值 ~58.4%（Horace 73.5%，tmmc 17.2%）相对锁定视频 54.21% 为 <strong>描述性对照</strong>（5 epoch vs 20 epoch），同预算消融 <strong>待补充</strong>。</li>
 <li><strong>Sun et al. 2025 JGR Oceans</strong>（doi:10.1029/2024JC022214）已核实并作为过程背景引用；不验证 BHI。</li>
