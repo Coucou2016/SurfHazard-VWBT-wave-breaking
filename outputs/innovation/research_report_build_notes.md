@@ -1,10 +1,10 @@
 # Research report build notes
 
-- Built: 2026-08-16T15:02:41
+- Built: 2026-08-16T19:07:22
 - Builder: `scripts/analysis/build_research_report_html.py`
 - Sources: `research_report.md` + SciencePlots PNGs under `outputs/figures/`
 - Outputs: `report.html`, `research_report.md`, `report.pdf` (see PDF status)
-- HTML size: **1,852,903 bytes** (~1.77 MB)
+- HTML size: **1,854,154 bytes** (~1.77 MB)
 - PDF status: **PASS via chrome.exe (exit=0)**
 
 ## Figures embedded (JPEG, max width 1600)
