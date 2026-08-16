@@ -40,6 +40,8 @@ outputs/innovation/**
 !outputs/innovation/*.md
 !outputs/innovation/*.json
 !outputs/innovation/*.csv
+!outputs/innovation/chatgpt_rounds/
+!outputs/innovation/chatgpt_rounds/*.md
 outputs/innovation/*.log
 outputs/innovation/*.err
 outputs/innovation/*.bak*
