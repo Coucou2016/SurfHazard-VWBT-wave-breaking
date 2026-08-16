@@ -1,0 +1,93 @@
+{
+  "total_clips": 9000,
+  "era5_match_rate": "100.0%",
+  "bhi_mean": 1.1401,
+  "bhi_std": 0.721,
+  "bhi_min": 0.0,
+  "bhi_max": 4.6632,
+  "bhi_p50": 1.0365,
+  "bhi_p95": 2.5242,
+  "breaking_types": {
+    "Plunging": 3000,
+    "Spilling": 3000,
+    "Surging": 3000
+  },
+  "by_camera": {
+    "xishawan": {
+      "n": 2641,
+      "bhi_mean": 1.1661,
+      "bhi_std": 0.7982,
+      "vrcpi_mean": 0.2718,
+      "types": {
+        "Plunging": 920,
+        "Spilling": 723,
+        "Surging": 998
+      }
+    },
+    "oakisland": {
+      "n": 2558,
+      "bhi_mean": 1.1727,
+      "bhi_std": 0.571,
+      "vrcpi_mean": 0.2996,
+      "types": {
+        "Plunging": 1142,
+        "Spilling": 528,
+        "Surging": 888
+      }
+    },
+    "currituck": {
+      "n": 1289,
+      "bhi_mean": 1.3623,
+      "bhi_std": 0.6935,
+      "vrcpi_mean": 0.3318,
+      "types": {
+        "Plunging": 425,
+        "Spilling": 582,
+        "Surging": 282
+      }
+    },
+    "jennette": {
+      "n": 710,
+      "bhi_mean": 0.5478,
+      "bhi_std": 0.4564,
+      "vrcpi_mean": 0.1905,
+      "types": {
+        "Plunging": 189,
+        "Spilling": 358,
+        "Surging": 163
+      }
+    },
+    "huangcuo": {
+      "n": 694,
+      "bhi_mean": 1.7385,
+      "bhi_std": 0.7936,
+      "vrcpi_mean": 0.3808,
+      "types": {
+        "Plunging": 281,
+        "Spilling": 215,
+        "Surging": 198
+      }
+    },
+    "horace": {
+      "n": 642,
+      "bhi_mean": 0.8785,
+      "bhi_std": 0.4379,
+      "vrcpi_mean": 0.2332,
+      "types": {
+        "Plunging": 43,
+        "Spilling": 588,
+        "Surging": 11
+      }
+    },
+    "tmmc": {
+      "n": 466,
+      "bhi_mean": 0.5705,
+      "bhi_std": 0.3977,
+      "vrcpi_mean": 0.2623,
+      "types": {
+        "Spilling": 6,
+        "Surging": 460
+      }
+    }
+  }
+}

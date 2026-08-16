@@ -1,0 +1,7 @@
+{
+  "n": 9000,
+  "n_with_us_tide": 5652,
+  "n_with_xi0": 9000,
+  "purpose": "Covariate table for a future physics-fusion CRNN (not trained here).",
+  "file": "outputs/innovation/clip_physics_covariates.csv"
+}

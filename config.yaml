@@ -1,0 +1,36 @@
+# VWBT-9000 case study paths (relative to repo root; scripts resolve via Path(__file__))
+project_root: "."
+
+# Official repo (cloned)
+repo_dir: "repos/Nearshore-Wave-Breaking-Type-Classification"
+
+# Set_B image clips (Figshare zip layout under vwbt/extracted)
+set_b_nested: "data/vwbt/extracted"
+
+# Flat layout expected by main_crnn.ipynb (created by prepare_set_b_flat.py)
+set_b_flat: "data/processed/WB_Set_B_jpg"
+
+# Demo outputs
+output_dir: "outputs"
+inspect_dir: "outputs/inspect"
+train_dir: "outputs/crnn_demo"
+
+# Labels (prefix of folder name)
+classes:
+  - Plunging
+  - Spilling
+  - Surging
+
+# CRNN settings (paper/repo defaults, reduced for demo)
+res_size: 224
+begin_frame: 1
+end_frame: 60
+skip_frame: 10  # use 6 frames per clip for faster training
+num_classes: 3
+batch_size: 4  # reduced for <30% GPU utilization
+learning_rate: 0.001
+demo_epochs: 2
+demo_max_clips: null  # null = all 9000 clips
+gpu_memory_fraction: 0.25  # limit GPU VRAM usage to 25%
+demo_folds: 1
+num_workers: 0

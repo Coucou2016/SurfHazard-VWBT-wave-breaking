@@ -1,0 +1,32 @@
+{
+  "style": {
+    "applied": true,
+    "styles": [
+      "science",
+      "no-latex"
+    ],
+    "usetex": false,
+    "cjk_font": "Microsoft YaHei",
+    "serif": [
+      "Times New Roman",
+      "Times",
+      "DejaVu Serif",
+      "Microsoft YaHei"
+    ],
+    "dpi": 300,
+    "scienceplots_import": true
+  },
+  "status": {
+    "fig_i1_domain_shift": "PASS",
+    "fig_i2_tidal_modulation": "PASS",
+    "fig_i3_iribarren": "PASS",
+    "fig_i4_geometry_audit": "PASS",
+    "fig_i5_physics_fusion": "PASS",
+    "fig1_study_framework": "PASS",
+    "fig2_breaking_phase_space": "PASS",
+    "fig3_bhi_extraction": "PASS",
+    "fig4_bhi_ripvis_spatial": "PASS",
+    "fig5_xbeach_real_data": "PASS",
+    "fig6_risk_screening": "PASS"
+  }
+}

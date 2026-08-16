@@ -1,0 +1,346 @@
+{
+  "n_labeled_with_waves": 9000,
+  "n_total": 9000,
+  "xi_is": "xi0 (offshore Hs, Tp); NOT xi_b. No shoaling transform.",
+  "battjes_cuts": [
+    0.5,
+    3.3
+  ],
+  "alt_cuts": [
+    0.4,
+    2.0
+  ],
+  "global_best_battjes": {
+    "tan_beta": 0.07,
+    "kappa_battjes": 0.19799999999999995,
+    "balacc_battjes": 0.4653333333333333,
+    "acc_battjes": 0.4653333333333333,
+    "kappa_alt": 0.1778333333333335,
+    "balacc_alt": 0.45188888888888884,
+    "n": 9000
+  },
+  "global_best_alt": {
+    "tan_beta": 0.055,
+    "kappa_battjes": 0.12716666666666665,
+    "balacc_battjes": 0.4181111111111111,
+    "acc_battjes": 0.4181111111111111,
+    "kappa_alt": 0.19499999999999995,
+    "balacc_alt": 0.4633333333333334,
+    "n": 9000
+  },
+  "camera_inverted": [
+    {
+      "group": "currituck",
+      "n": 1289,
+      "tan_beta_star": 0.065,
+      "beta_deg_star": 3.7189939731580433,
+      "kappa": 0.27899810696918004,
+      "balanced_acc": 0.4781605013139276,
+      "acc": 0.5640031031807603,
+      "spearman_xi_vs_ordinal_type": 0.3942429464833788,
+      "spearman_p": 3.4702343781390435e-49,
+      "shore_normal_from_deg_assumed": 90.0,
+      "mean_hs": 1.025897982932506,
+      "mean_tp": 5.864532428238944,
+      "mean_obliquity_deg": 52.967733584173786,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          292,
+          133,
+          0
+        ],
+        [
+          147,
+          435,
+          0
+        ],
+        [
+          156,
+          126,
+          0
+        ]
+      ],
+      "frac_spilling": 0.45151280062063615,
+      "frac_plunging": 0.3297129557796742,
+      "frac_surging": 0.2187742435996897
+    },
+    {
+      "group": "horace",
+      "n": 642,
+      "tan_beta_star": 0.06,
+      "beta_deg_star": 3.433630362450522,
+      "kappa": 0.3155249376120346,
+      "balanced_acc": 0.48479934609502723,
+      "acc": 0.8582554517133957,
+      "spearman_xi_vs_ordinal_type": 0.2645342059194655,
+      "spearman_p": 9.669630951255285e-12,
+      "shore_normal_from_deg_assumed": 145.0,
+      "mean_hs": 0.9277046728971963,
+      "mean_tp": 4.8578322429906535,
+      "mean_obliquity_deg": 37.97876792523365,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          24,
+          19,
+          0
+        ],
+        [
+          61,
+          527,
+          0
+        ],
+        [
+          8,
+          3,
+          0
+        ]
+      ],
+      "frac_spilling": 0.9158878504672897,
+      "frac_plunging": 0.06697819314641744,
+      "frac_surging": 0.017133956386292833
+    },
+    {
+      "group": "huangcuo",
+      "n": 694,
+      "tan_beta_star": 0.055,
+      "beta_deg_star": 3.148096099562759,
+      "kappa": 0.23050683485777468,
+      "balanced_acc": 0.4827995255041519,
+      "acc": 0.49135446685878964,
+      "spearman_xi_vs_ordinal_type": 0.5452696101062109,
+      "spearman_p": 5.272350451453819e-55,
+      "shore_normal_from_deg_assumed": 135.0,
+      "mean_hs": 1.1734363112391932,
+      "mean_tp": 5.196668299711815,
+      "mean_obliquity_deg": 59.582609233429395,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          126,
+          155,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          87,
+          111,
+          0
+        ]
+      ],
+      "frac_spilling": 0.30979827089337175,
+      "frac_plunging": 0.4048991354466859,
+      "frac_surging": 0.28530259365994237
+    },
+    {
+      "group": "jennette",
+      "n": 710,
+      "tan_beta_star": 0.055,
+      "beta_deg_star": 3.148096099562759,
+      "kappa": 0.15967395555311592,
+      "balanced_acc": 0.4164474397249071,
+      "acc": 0.5140845070422535,
+      "spearman_xi_vs_ordinal_type": 0.19978759826537212,
+      "spearman_p": 7.946526437109918e-08,
+      "shore_normal_from_deg_assumed": 90.0,
+      "mean_hs": 1.0174260563380282,
+      "mean_tp": 6.049477183098591,
+      "mean_obliquity_deg": 60.141705357042255,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          92,
+          97,
+          0
+        ],
+        [
+          85,
+          273,
+          0
+        ],
+        [
+          69,
+          94,
+          0
+        ]
+      ],
+      "frac_spilling": 0.504225352112676,
+      "frac_plunging": 0.2661971830985915,
+      "frac_surging": 0.2295774647887324
+    },
+    {
+      "group": "oakisland",
+      "n": 2558,
+      "tan_beta_star": 0.07,
+      "beta_deg_star": 4.004172940709388,
+      "kappa": 0.15465025909723018,
+      "balanced_acc": 0.47025199455146915,
+      "acc": 0.43979671618451915,
+      "spearman_xi_vs_ordinal_type": 0.32082753915388684,
+      "spearman_p": 2.5248772597980164e-62,
+      "shore_normal_from_deg_assumed": 180.0,
+      "mean_hs": 0.9589755668491008,
+      "mean_tp": 5.666037998436279,
+      "mean_obliquity_deg": 68.11937053651289,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          707,
+          435,
+          0
+        ],
+        [
+          110,
+          418,
+          0
+        ],
+        [
+          578,
+          310,
+          0
+        ]
+      ],
+      "frac_spilling": 0.20641125879593433,
+      "frac_plunging": 0.4464425332290852,
+      "frac_surging": 0.34714620797498047
+    },
+    {
+      "group": "tmmc",
+      "n": 466,
+      "tan_beta_star": 0.075,
+      "beta_deg_star": 4.289153328819018,
+      "kappa": 0.011947343191120563,
+      "balanced_acc": 0.5,
+      "acc": 0.012875536480686695,
+      "spearman_xi_vs_ordinal_type": 0.17922313215835375,
+      "spearman_p": 0.00010022507195107612,
+      "shore_normal_from_deg_assumed": 270.0,
+      "mean_hs": 1.4749390557939914,
+      "mean_tp": 9.011486909871245,
+      "mean_obliquity_deg": 18.200159613733902,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          432,
+          28,
+          0
+        ]
+      ],
+      "frac_spilling": 0.012875536480686695,
+      "frac_plunging": 0.0,
+      "frac_surging": 0.9871244635193133
+    },
+    {
+      "group": "xishawan",
+      "n": 2641,
+      "tan_beta_star": 0.08,
+      "beta_deg_star": 4.573921259900861,
+      "kappa": 0.3012900637475898,
+      "balanced_acc": 0.559195281335819,
+      "acc": 0.5160923892464976,
+      "spearman_xi_vs_ordinal_type": 0.13438827131630746,
+      "spearman_p": 4.076323061279499e-12,
+      "shore_normal_from_deg_assumed": 135.0,
+      "mean_hs": 0.9316283983339643,
+      "mean_tp": 4.7700787580461945,
+      "mean_obliquity_deg": 68.10442458046195,
+      "confusion_Spilling_Plunging_Surging": [
+        [
+          701,
+          219,
+          0
+        ],
+        [
+          61,
+          662,
+          0
+        ],
+        [
+          430,
+          568,
+          0
+        ]
+      ],
+      "frac_spilling": 0.27375993941688753,
+      "frac_plunging": 0.34835289663006436,
+      "frac_surging": 0.3778871639530481
+    }
+  ],
+  "pooled_camera_specific": {
+    "kappa": 0.2463333333333333,
+    "balanced_acc": 0.49755555555555553,
+    "acc": 0.49755555555555553,
+    "confusion": [
+      [
+        1942,
+        1058,
+        0
+      ],
+      [
+        464,
+        2536,
+        0
+      ],
+      [
+        1760,
+        1240,
+        0
+      ]
+    ]
+  },
+  "pooled_global_beta": {
+    "kappa": 0.19799999999999995,
+    "balanced_acc": 0.4653333333333333,
+    "acc": 0.4653333333333333,
+    "confusion": [
+      [
+        1735,
+        1265,
+        0
+      ],
+      [
+        547,
+        2453,
+        0
+      ],
+      [
+        1795,
+        1205,
+        0
+      ]
+    ]
+  },
+  "spearman_steepness_vs_ordinal_type": {
+    "rho": -0.3204385935147643,
+    "p": 5.3316779468139565e-214
+  },
+  "literature_tan_beta_bands": {
+    "duck_frf_foreshore_typical": [
+      0.05,
+      0.12
+    ],
+    "dissipative_barrier": [
+      0.01,
+      0.04
+    ],
+    "note": "Bands from published FRF / barrier-island ranges, not site surveys in this repo."
+  },
+  "shore_normal_assumed": {
+    "currituck": 90.0,
+    "jennette": 90.0,
+    "oakisland": 180.0,
+    "horace": 145.0,
+    "tmmc": 270.0,
+    "huangcuo": 135.0,
+    "xishawan": 135.0
+  }
+}

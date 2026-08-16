@@ -1,0 +1,183 @@
+# Relative to repo root. Scripts resolve via scripts/project_paths.py (no D:/ or I:/ hardcode).
+project_root: "."
+
+paths:
+  vwbt_raw: "data/vwbt/raw"
+  vwbt_processed: "data/processed/WB_Set_B_jpg"
+  vwbt_metadata: "data/vwbt/vwbt_master_metadata.csv"
+  era5_csv: "data/vwbt/ERA5_offshore_wave_wind_by_clip.csv"
+  ripvis: "data/ripvis"
+  ripaid: "data/ripaid"
+  webcoos: "data/webcoos"
+  bhi_output: "outputs/bhi/bhi_features.csv"
+
+# Figshare pack IDs A–F (Set_*_by_site / Set_*_site_*). These are NOT Bondi/Manly/Waikiki/Huntington/Norderney.
+# Geography from Yin et al. 2025 Scientific Data Tables 1–2 + WebCOOS camera catalog.
+# lat/lon below are camera coordinates from Table 2 (not surveyed GPS of the sensor housing).
+sites:
+  A:
+    name: "Outer Banks, NC (Currituck + Jennette's Pier)"
+    country: "USA"
+    lat: 36.378
+    lon: -75.826
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2 (representative: currituck_hampton_inn)"
+    figshare_pack: A
+    n_clips: 1999
+    cameras: [currituck_hampton_inn, jennette_north, jennette_south]
+    notes: "WebCOOS. NOT Bondi Beach."
+  B:
+    name: "Oak Island, NC"
+    country: "USA"
+    lat: 33.913
+    lon: -78.224
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2 (oakisland_east/west share listed coords)"
+    figshare_pack: B
+    n_clips: 2558
+    cameras: [oakisland_east, oakisland_west]
+    notes: "WebCOOS. NOT Manly Beach."
+  C:
+    name: "Horace Caldwell Pier, Port Aransas, TX"
+    country: "USA"
+    lat: 27.828
+    lon: -97.053
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2; WebCOOS horace_caldwell"
+    figshare_pack: C
+    n_clips: 642
+    cameras: [horace_caldwell]
+    notes: "WebCOOS. NOT Waikiki."
+  D:
+    name: "Point Reyes National Seashore, CA (tmmc_prls)"
+    country: "USA"
+    lat: 37.994
+    lon: -122.974
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2; WebCOOS camera page tmmc_prls = Point Reyes"
+    figshare_pack: D
+    n_clips: 466
+    cameras: [tmmc_prls]
+    notes: "WebCOOS slug tmmc_prls. NOT Huntington Beach. NOT Bondi."
+  E:
+    name: "Huangcuo, Xiamen, China"
+    country: "China"
+    lat: 24.454
+    lon: 118.168
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2 (huangcuo_c1–c4); Table 1 Huangcuo, Xiamen"
+    figshare_pack: E
+    n_clips: 694
+    cameras: [huangcuo_c1, huangcuo_c2, huangcuo_c3, huangcuo_c4]
+    notes: "Author-deployed Argus-style array. Previous yaml 24.431, 118.132 superseded by Table 2."
+  F:
+    name: "Xisha Bay (西沙湾), Quanzhou, China"
+    country: "China"
+    lat: 24.883
+    lon: 118.920
+    geography_status: confirmed
+    latlon_source: "Yin et al. 2025 Sci Data Table 2 (xishawan_c1–c4); Table 1 / Fig. 2 Xisha Bay, Quanzhou"
+    figshare_pack: F
+    n_clips: 2641
+    cameras: [xishawan_c1, xishawan_c2, xishawan_c3, xishawan_c4]
+    notes: "Author-deployed. NOT Norderney. Distinct from Huangcuo/Xiamen (~50 km SW)."
+
+# Per-camera coordinates (Table 2). Used to fill vwbt_master_metadata.csv.
+cameras:
+  currituck_hampton_inn:
+    site: A
+    site_name: "Currituck Hampton Inn, Corolla, NC"
+    country: "USA"
+    lat: 36.378
+    lon: -75.826
+    webcoos_name: "Beachfront from Hampton Inn, Corolla, NC"
+  jennette_north:
+    site: A
+    site_name: "Jennette's Pier (north), Nags Head, NC"
+    country: "USA"
+    lat: 35.912
+    lon: -75.597
+    webcoos_name: "Jennette's Pier (north view), Nags Head, NC"
+  jennette_south:
+    site: A
+    site_name: "Jennette's Pier (south), Nags Head, NC"
+    country: "USA"
+    lat: 35.912
+    lon: -75.597
+    webcoos_name: "Jennette's Pier (south view), Nags Head, NC"
+  oakisland_east:
+    site: B
+    site_name: "Oak Island east, NC"
+    country: "USA"
+    lat: 33.913
+    lon: -78.224
+    webcoos_name: "Beachfront (east view), Oak Island, NC"
+  oakisland_west:
+    site: B
+    site_name: "Oak Island west, NC"
+    country: "USA"
+    lat: 33.913
+    lon: -78.224
+    webcoos_name: "Beachfront (west view), Oak Island, NC"
+  horace_caldwell:
+    site: C
+    site_name: "Horace Caldwell Pier, Port Aransas, TX"
+    country: "USA"
+    lat: 27.828
+    lon: -97.053
+    webcoos_name: "Horace Caldwell Pier, Port Aransas, TX"
+  tmmc_prls:
+    site: D
+    site_name: "Point Reyes National Seashore, CA (tmmc_prls)"
+    country: "USA"
+    lat: 37.994
+    lon: -122.974
+    webcoos_name: "Point Reyes National Seashore, Point Reyes, CA"
+  huangcuo_c1:
+    site: E
+    site_name: "Huangcuo, Xiamen (c1)"
+    country: "China"
+    lat: 24.454
+    lon: 118.168
+  huangcuo_c2:
+    site: E
+    site_name: "Huangcuo, Xiamen (c2)"
+    country: "China"
+    lat: 24.454
+    lon: 118.168
+  huangcuo_c3:
+    site: E
+    site_name: "Huangcuo, Xiamen (c3)"
+    country: "China"
+    lat: 24.454
+    lon: 118.168
+  huangcuo_c4:
+    site: E
+    site_name: "Huangcuo, Xiamen (c4)"
+    country: "China"
+    lat: 24.454
+    lon: 118.168
+  xishawan_c1:
+    site: F
+    site_name: "Xisha Bay, Quanzhou (c1)"
+    country: "China"
+    lat: 24.883
+    lon: 118.920
+  xishawan_c2:
+    site: F
+    site_name: "Xisha Bay, Quanzhou (c2)"
+    country: "China"
+    lat: 24.883
+    lon: 118.920
+  xishawan_c3:
+    site: F
+    site_name: "Xisha Bay, Quanzhou (c3)"
+    country: "China"
+    lat: 24.883
+    lon: 118.920
+  xishawan_c4:
+    site: F
+    site_name: "Xisha Bay, Quanzhou (c4)"
+    country: "China"
+    lat: 24.883
+    lon: 118.920

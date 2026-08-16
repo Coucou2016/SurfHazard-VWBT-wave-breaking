@@ -1,0 +1,8 @@
+metric,value,source,note
+BHI mean,1.1401,bhi_features.csv,"9K clips, 100% ERA5"
+CRNN LOCO mean (20ep),54.21,losoo_metrics.json,FINAL. 2ep=52.9% was preliminary.
+Horace CRNN (20ep),28.0,losoo_metrics.json,FIXED from 13.7% (2ep baseline).
+WebCOOS BHI+Hs+Tp AUROC,0.52,vrcpi_webcoos_labels.json,FIXED from 0.59.
+RipVIS BHI AUROC,0.41,ripvis_real_bhi_all.csv,All platforms. Fixed-camera TBD.
+XBeach BHI_sim,0.009-0.020,currituck_xbeach_results.csv,Real FRF + ERA5.
+QA OK%,91.2%,qa_metrics_9000.csv,

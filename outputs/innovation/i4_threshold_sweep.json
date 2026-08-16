@@ -1,0 +1,41 @@
+{
+  "n_decoded": 111,
+  "rows": [
+    {
+      "gap_col_thresh": 0.05,
+      "n_videos_has_rip": 89,
+      "iou_mean": 0.22208197309565064,
+      "prec_mean": 0.4250399065472168,
+      "rec_mean": 0.37268056857755355
+    },
+    {
+      "gap_col_thresh": 0.1,
+      "n_videos_has_rip": 89,
+      "iou_mean": 0.31171385352062836,
+      "prec_mean": 0.42111309617425907,
+      "rec_mean": 0.5938291888059097
+    },
+    {
+      "gap_col_thresh": 0.15,
+      "n_videos_has_rip": 89,
+      "iou_mean": 0.3548192721141056,
+      "prec_mean": 0.4331383676824863,
+      "rec_mean": 0.7397566547557777
+    },
+    {
+      "gap_col_thresh": 0.2,
+      "n_videos_has_rip": 89,
+      "iou_mean": 0.3835873401160713,
+      "prec_mean": 0.43730928254844686,
+      "rec_mean": 0.8338377642095295
+    },
+    {
+      "gap_col_thresh": 0.3,
+      "n_videos_has_rip": 89,
+      "iou_mean": 0.41232587760000283,
+      "prec_mean": 0.44235044576563143,
+      "rec_mean": 0.9310176699241642
+    }
+  ],
+  "note": "has_rip videos only; alongshore column overlap"
+}

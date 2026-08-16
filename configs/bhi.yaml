@@ -1,0 +1,35 @@
+# Breaking Heterogeneity Index (BHI) and vRCPI parameters
+# project_root is relative to the repo; scripts resolve via Path(__file__)
+project_root: "."
+
+# BHI weights: BHI = CV_y(P_b_bar) + λ1*G_gap + λ2*O_offshore + λ3*D_type
+lambda_gap: 0.3
+lambda_offshore: 0.25
+lambda_dtype: 0.2
+
+# Foam/whitewater segmentation (HSV thresholds, tunable per site)
+foam_hsv_lower: [0, 0, 180]
+foam_hsv_upper: [180, 60, 255]
+min_foam_area_px: 50
+
+# Cross-shore profile bins
+n_crossshore_bins: 20
+offshore_fraction: 0.3  # top 30% of frame = offshore reference
+
+# vRCPI environmental weights
+vrcpi_weights:
+  bhi: 0.4
+  wave_height: 0.2
+  wave_period: 0.15
+  tide_range: 0.15
+  wind_offshore: 0.1
+
+# Input paths
+set_b_flat: "data/processed/WB_Set_B_jpg"
+era5_csv: "data/vwbt/ERA5_offshore_wave_wind_by_clip.csv"
+output_dir: "outputs/bhi"
+
+# Processing
+max_clips: null  # null = all available
+sample_frames: 60
+num_workers: 0

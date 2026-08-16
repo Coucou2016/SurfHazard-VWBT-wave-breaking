@@ -1,0 +1,20 @@
+# Idealized barred beach XBeach template
+morfac = 1
+nx = 200
+ny = 1
+xfile = x.grd
+yfile = y.grd
+depfile = dep.grd
+wavefile = wave.bnd
+timestep = 0.05
+tstop = 3600
+Hrms = 2.0
+Trep = 8.0
+dir = 0
+thetamin = -20
+thetamax = 20
+single_dir = 1
+front = file
+back = abs_1d
+left = Neumann
+right = Neumann

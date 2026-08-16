@@ -1,0 +1,168 @@
+{
+  "device": "cuda",
+  "phys_keys": [
+    "hs",
+    "tp",
+    "eta_m",
+    "tide_phase",
+    "xi0_camera",
+    "obliquity_deg"
+  ],
+  "epochs": 5,
+  "seed": 42,
+  "phys_standardize": "train_fold_only",
+  "phys_impute": "train_fold_median",
+  "locked_video_loco_mean": 0.5421,
+  "locked_horace": 0.2804,
+  "mean_fusion_acc": 0.5839182912213582,
+  "mean_video_only_acc": null,
+  "results": [
+    {
+      "held_out_camera": "currituck",
+      "valid_acc": 0.6423584173778123,
+      "balanced_acc": 0.6687976809499846,
+      "macro_f1": 0.624352583424292,
+      "n_valid": 1289,
+      "n_train": 7711,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.45151280062063615,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 425,
+        "1": 582,
+        "2": 282
+      },
+      "delta_vs_majority_pp": 19.084561675717616,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "horace",
+      "valid_acc": 0.735202492211838,
+      "balanced_acc": 0.5096599598260728,
+      "macro_f1": 0.398833402067009,
+      "n_valid": 642,
+      "n_train": 8358,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.9158878504672897,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 43,
+        "1": 588,
+        "2": 11
+      },
+      "delta_vs_majority_pp": -18.068535825545172,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "huangcuo",
+      "valid_acc": 0.6671469740634006,
+      "balanced_acc": 0.6753283058174228,
+      "macro_f1": 0.6563916890282592,
+      "n_valid": 694,
+      "n_train": 8306,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.4048991354466859,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 281,
+        "1": 215,
+        "2": 198
+      },
+      "delta_vs_majority_pp": 26.224783861671476,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "jennette",
+      "valid_acc": 0.5915492957746479,
+      "balanced_acc": 0.4924220045034385,
+      "macro_f1": 0.4695798813238599,
+      "n_valid": 710,
+      "n_train": 8290,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.504225352112676,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 189,
+        "1": 358,
+        "2": 163
+      },
+      "delta_vs_majority_pp": 8.732394366197182,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "oakisland",
+      "valid_acc": 0.5801407349491791,
+      "balanced_acc": 0.5951052748338213,
+      "macro_f1": 0.5840692052328335,
+      "n_valid": 2558,
+      "n_train": 6442,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.4464425332290852,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 1142,
+        "1": 528,
+        "2": 888
+      },
+      "delta_vs_majority_pp": 13.369820172009383,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "tmmc",
+      "valid_acc": 0.17167381974248927,
+      "balanced_acc": 0.5804347826086956,
+      "macro_f1": 0.11619404316033528,
+      "n_valid": 466,
+      "n_train": 8534,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.9871244635193133,
+      "majority_class": "Surging",
+      "class_counts": {
+        "1": 6,
+        "2": 460
+      },
+      "delta_vs_majority_pp": -81.5450643776824,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "xishawan",
+      "valid_acc": 0.6993563044301401,
+      "balanced_acc": 0.7012781541594625,
+      "macro_f1": 0.7001255149918215,
+      "n_valid": 2641,
+      "n_train": 6359,
+      "video_only": false,
+      "epochs": 5,
+      "smoke": false,
+      "majority_acc": 0.3778871639530481,
+      "majority_class": "Surging",
+      "class_counts": {
+        "0": 920,
+        "1": 723,
+        "2": 998
+      },
+      "delta_vs_majority_pp": 32.146914047709195,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    }
+  ],
+  "note": "Does not overwrite outputs/locked_results_v1/ or losoo_metrics.json. physics_loco_horace.json (2026-08-15) used global z-score and is exploratory only."
+}

@@ -1,0 +1,29 @@
+{
+  "version": "XBeach 2D real-data (2026-06-03)",
+  "binary": "XBeach 1.23 compiled gfortran 13 + BIND(C) patch",
+  "bathymetry": "Currituck/Duck FRF published profile + alongshore-varying bar",
+  "wave_data": "Real VWBT ERA5 P25/P50/P75/P95 from 1,289 Currituck clips",
+  "scenarios": {
+    "low_swell": {
+      "Hs": 0.7,
+      "Tp": 4.8,
+      "status": "EXCLUDED (H=0)"
+    },
+    "median": {
+      "Hs": 1.0,
+      "Tp": 5.6,
+      "BHI_sim": 0.008721
+    },
+    "high": {
+      "Hs": 1.3,
+      "Tp": 6.9,
+      "BHI_sim": 0.020114
+    },
+    "storm": {
+      "Hs": 1.8,
+      "Tp": 8.3,
+      "BHI_sim": 0.01826
+    }
+  },
+  "key_finding": "XBeach BHI_sim (0.01-0.02) ~100x smaller than video BHI (1.0-1.4). 2D processes generate heterogeneity but 3D stochastic processes dominate the video signal."
+}

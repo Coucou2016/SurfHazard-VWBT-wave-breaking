@@ -1,0 +1,20 @@
+covariate,spearman_rho,p_value,n,note
+brightness_mean_mean,-0.9642857142857145,0.00045414916919416935,7,n=7 camera groups; p-values are descriptive only
+contrast_mean,0.03571428571428572,0.9394082054712856,7,n=7 camera groups; p-values are descriptive only
+blur_laplacian_mean,0.10714285714285716,0.8191508555699912,7,n=7 camera groups; p-values are descriptive only
+entropy_mean,-0.10714285714285716,0.8191508555699912,7,n=7 camera groups; p-values are descriptive only
+glare_frac_mean,-0.8214285714285715,0.0234488083456915,7,n=7 camera groups; p-values are descriptive only
+dark_frac_mean,0.0,1.0,7,n=7 camera groups; p-values are descriptive only
+foam_frac_mean,-0.7500000000000002,0.05218140045705778,7,n=7 camera groups; p-values are descriptive only
+sky_frac_mean,-0.6785714285714287,0.09375025395983135,7,n=7 camera groups; p-values are descriptive only
+saturation_mean_mean,0.21428571428571433,0.6445115810207203,7,n=7 camera groups; p-values are descriptive only
+v_mean_mean,-0.9285714285714288,0.00251947240379469,7,n=7 camera groups; p-values are descriptive only
+pct_ok,0.3571428571428572,0.431611352038328,7,n=7 camera groups; p-values are descriptive only
+majority_baseline,0.0,1.0,7,n=7 camera groups; p-values are descriptive only
+frac_plunging,-0.07142857142857144,0.879048193148154,7,n=7 camera groups; p-values are descriptive only
+frac_spilling,-0.642857142857143,0.11939237342741109,7,n=7 camera groups; p-values are descriptive only
+frac_surging,0.5357142857142858,0.21521745567801298,7,n=7 camera groups; p-values are descriptive only
+bhi_mean,0.3214285714285715,0.4820720382996778,7,n=7 camera groups; p-values are descriptive only
+hs_mean,0.8214285714285715,0.0234488083456915,7,n=7 camera groups; p-values are descriptive only
+tp_mean,0.42857142857142866,0.3373683110858243,7,n=7 camera groups; p-values are descriptive only
+n_clips,-0.14285714285714288,0.7599453002180927,7,n=7 camera groups; p-values are descriptive only

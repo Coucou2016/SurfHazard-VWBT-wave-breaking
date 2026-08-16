@@ -1,0 +1,53 @@
+{
+  "version": "20-epoch final (2026-06-03)",
+  "results": [
+    {
+      "camera": "currituck",
+      "accuracy": 61.52,
+      "n_train": 7711,
+      "n_valid": 1289
+    },
+    {
+      "camera": "horace",
+      "accuracy": 28.04,
+      "n_train": 8358,
+      "n_valid": 642
+    },
+    {
+      "camera": "huangcuo",
+      "accuracy": 55.04,
+      "n_train": 8306,
+      "n_valid": 694
+    },
+    {
+      "camera": "jennette",
+      "accuracy": 48.73,
+      "n_train": 8290,
+      "n_valid": 710
+    },
+    {
+      "camera": "oakisland",
+      "accuracy": 54.61,
+      "n_train": 6442,
+      "n_valid": 2558
+    },
+    {
+      "camera": "tmmc",
+      "accuracy": 76.82,
+      "n_train": 8534,
+      "n_valid": 466
+    },
+    {
+      "camera": "xishawan",
+      "accuracy": 54.68,
+      "n_train": 6359,
+      "n_valid": 2641
+    }
+  ],
+  "note": "Horace 28.0% and tmmc 76.8% are FINAL 20-epoch values. Earlier 2-epoch values (13.7%, 51.7%) were preliminary baselines.",
+  "mean_accuracy": 54.21,
+  "range": [
+    28.04,
+    76.82
+  ]
+}

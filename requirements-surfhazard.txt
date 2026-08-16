@@ -1,0 +1,35 @@
+# SurfHazard Video Research — dependencies
+# Install: conda create -n surfhazard python=3.11 -y && conda activate surfhazard && pip install -r requirements.txt
+
+# Core ML
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+
+# Vision / video
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Data / config
+pandas>=2.0.0
+PyYAML>=6.0.0
+tqdm>=4.66.0
+requests>=2.31.0
+
+# Download / datasets
+huggingface_hub>=0.20.0
+cdsapi>=0.7.0
+
+# WebCOOS (optional, after token)
+# pywebcoos  # pip install from github: WebCOOS/py-webcoos-client
+
+# NetCDF (ERA5)
+xarray>=2023.1.0
+netCDF4>=1.6.0
+
+# Notebooks
+jupyter>=1.0.0
+matplotlib>=3.7.0
+seaborn>=0.13.0

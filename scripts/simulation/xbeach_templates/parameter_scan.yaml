@@ -1,0 +1,8 @@
+scan:
+  Hrms: [1.0, 1.5, 2.0, 2.5]
+  Trep: [6, 8, 10, 12]
+  bar_height: [0.5, 1.0, 1.5]
+notes: |
+  FUNWAVE setup requires Fortran compiler + MPI.
+  See https://funwave.temple.edu/ for installation.
+  This template supports offline parameter design before HPC runs.

@@ -1,0 +1,179 @@
+{
+  "n_clips_total": 9000,
+  "n_us_with_tide": 5652,
+  "n_china_excluded": 3335,
+  "n_currituck_labeled": 1289,
+  "n_rip_detections_parsed": 10748,
+  "n_rip_with_tide": 10457,
+  "tide_timezone": "GMT/UTC (CO-OPS time_zone=gmt; clip_id trailing Z)",
+  "bhi_mean_by_eta_tercile": {
+    "mid": 1.040986614248021,
+    "high": 0.9395552461209202,
+    "low": 1.1797968087923727
+  },
+  "bhi_mean_by_phase_bin": {
+    "ebb": 1.0458174693593314,
+    "flood": 0.9881829681528662,
+    "high_water": 0.9377907739283617,
+    "low_water": 1.285716294351631
+  },
+  "bhi_low_minus_high": {
+    "diff": 0.24024156267145247,
+    "p": 0.0004997501249375312,
+    "n_perm": 2000,
+    "n_a": 1888,
+    "n_b": 1869
+  },
+  "mannwhitney_low_vs_high_bhi": {
+    "U": 2262519.0,
+    "p": 9.000945697740281e-51
+  },
+  "spearman_bhi_vs_eta": {
+    "rho": -0.08261828918713443,
+    "p": 4.956120793179269e-10
+  },
+  "spearman_bhi_vs_phase": {
+    "rho": -0.010754089492269671,
+    "p": 0.4188979443299451
+  },
+  "currituck_same_date_prevalence_by_tercile": {
+    "low": {
+      "n": 430,
+      "pos": 116,
+      "prev": 0.26976744186046514
+    },
+    "mid": {
+      "n": 429,
+      "pos": 99,
+      "prev": 0.23076923076923078
+    },
+    "high": {
+      "n": 430,
+      "pos": 80,
+      "prev": 0.18604651162790697
+    }
+  },
+  "currituck_pm30_prevalence_by_tercile": {
+    "low": {
+      "n": 430,
+      "pos": 38,
+      "prev": 0.08837209302325581
+    },
+    "mid": {
+      "n": 429,
+      "pos": 74,
+      "prev": 0.17249417249417248
+    },
+    "high": {
+      "n": 430,
+      "pos": 15,
+      "prev": 0.03488372093023256
+    }
+  },
+  "auroc_bhi_same_date": 0.4709852334345053,
+  "auprc_bhi_same_date": 0.20945666367384239,
+  "auroc_bhi_pm30": 0.4859731388998062,
+  "auroc_same_date_by_tercile": {
+    "low": {
+      "n": 430,
+      "same_date": 0.5515731385899407,
+      "pm30": 0.5608888292158969
+    },
+    "mid": {
+      "n": 429,
+      "same_date": 0.46645240281603917,
+      "pm30": 0.42653216596878574
+    },
+    "high": {
+      "n": 430,
+      "same_date": 0.3633571428571428,
+      "pm30": 0.49622489959839355
+    }
+  },
+  "rip_detection_phase_frac": {
+    "low_water": 0.2673807019221574,
+    "high_water": 0.2332408912690064,
+    "ebb": 0.27914315769341114,
+    "flood": 0.22023524911542508
+  },
+  "background_phase_frac": {
+    "low_water": 0.2753803941132452,
+    "high_water": 0.24151908206535297,
+    "ebb": 0.2415814417560489,
+    "flood": 0.24151908206535297
+  },
+  "rip_detection_daylight_phase_frac": {
+    "low_water": 0.27597587344941393,
+    "high_water": 0.21861841356549447,
+    "ebb": 0.2531011721861841,
+    "flood": 0.25230454079890746
+  },
+  "rip_hour_utc_counts": [
+    259,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    183,
+    530,
+    698,
+    788,
+    797,
+    721,
+    664,
+    601,
+    716,
+    704,
+    757,
+    816,
+    821,
+    701,
+    701
+  ],
+  "us_clip_hour_utc_counts": [
+    105,
+    58,
+    12,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    43,
+    217,
+    445,
+    427,
+    516,
+    355,
+    430,
+    405,
+    397,
+    462,
+    589,
+    521,
+    504,
+    159
+  ],
+  "n_us_by_group": {
+    "currituck": 1289,
+    "horace": 642,
+    "jennette": 710,
+    "oakisland": 2545,
+    "tmmc": 466
+  },
+  "decision": "CORE",
+  "decision_text": "BHI and independent same-date rip prevalence both rise at low water, while clip-level BHI AUROC stays near chance: treat I2 as the paper core (conditional probability / scale mismatch), not as a detector result.",
+  "locked_webcoos_auroc_reference": 0.52,
+  "caveats": [
+    "China cameras (huangcuo, xishawan) excluded: no NOAA CO-OPS station.",
+    "WebCOOS catalog is detection products, not a complete hourly presence/absence series; case-vs-background tide uses Duck hourly predictions over the detection date span as the null.",
+    "YOLO detections are likely daylight-biased; daylight-only phase fractions are reported.",
+    "Clip-level same-date labels match the locked 295/1289 construction only if counts agree."
+  ]
+}

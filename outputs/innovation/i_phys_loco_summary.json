@@ -1,0 +1,581 @@
+{
+  "statement": "Physics-only multinomial logistic LOCO on clip covariates. Does not overwrite locked video CRNN 54.21%.",
+  "results": [
+    {
+      "feature_set": "waves",
+      "features": [
+        "hs",
+        "tp"
+      ],
+      "n_clips": 9000,
+      "mean_accuracy": 0.343012199574506,
+      "mean_balanced_accuracy": 0.4784863947702313,
+      "mean_acc_minus_majority": -0.24098484318959892,
+      "pooled_accuracy": 0.3711111111111111,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 7711,
+          "accuracy": 0.4484096198603569,
+          "balanced_accuracy": 0.45694684220109044,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": -0.003103180760279267,
+          "macro_f1": 0.3818479458194717
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 8358,
+          "accuracy": 0.32554517133956384,
+          "balanced_accuracy": 0.582094077941254,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.5903426791277259,
+          "macro_f1": 0.2321352939735395
+        },
+        {
+          "held_out": "huangcuo",
+          "n_valid": 694,
+          "n_train": 8306,
+          "accuracy": 0.41786743515850144,
+          "balanced_accuracy": 0.46225824132800875,
+          "majority_baseline": 0.4048991354466859,
+          "acc_minus_majority": 0.012968299711815567,
+          "macro_f1": 0.3752914712095026
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 8290,
+          "accuracy": 0.4507042253521127,
+          "balanced_accuracy": 0.4634577234284767,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": -0.053521126760563364,
+          "macro_f1": 0.4387946500920829
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2558,
+          "n_train": 6442,
+          "accuracy": 0.38975762314308054,
+          "balanced_accuracy": 0.47534466284466276,
+          "majority_baseline": 0.4464425332290852,
+          "acc_minus_majority": -0.05668491008600468,
+          "macro_f1": 0.3324244924100818
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 8534,
+          "accuracy": 0.012875536480686695,
+          "balanced_accuracy": 0.5,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.9742489270386265,
+          "macro_f1": 0.09523809523809523
+        },
+        {
+          "held_out": "xishawan",
+          "n_valid": 2641,
+          "n_train": 6359,
+          "accuracy": 0.3559257856872397,
+          "balanced_accuracy": 0.4093032156481263,
+          "majority_baseline": 0.3778871639530481,
+          "acc_minus_majority": -0.021961378265808407,
+          "macro_f1": 0.2934709155931467
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "all_clips"
+    },
+    {
+      "feature_set": "waves_dir",
+      "features": [
+        "hs",
+        "tp",
+        "obliquity_deg",
+        "wave_direction"
+      ],
+      "n_clips": 9000,
+      "mean_accuracy": 0.4182434555657805,
+      "mean_balanced_accuracy": 0.4405691831201598,
+      "mean_acc_minus_majority": -0.1657535871983244,
+      "pooled_accuracy": 0.4268888888888889,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 7711,
+          "accuracy": 0.4840961986035687,
+          "balanced_accuracy": 0.49675734416015443,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": 0.03258339798293253,
+          "macro_f1": 0.4543604919248985
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 8358,
+          "accuracy": 0.7165109034267912,
+          "balanced_accuracy": 0.26077097505668934,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.19937694704049846,
+          "macro_f1": 0.28958136606861823
+        },
+        {
+          "held_out": "huangcuo",
+          "n_valid": 694,
+          "n_train": 8306,
+          "accuracy": 0.5028818443804035,
+          "balanced_accuracy": 0.49626753897216536,
+          "majority_baseline": 0.4048991354466859,
+          "acc_minus_majority": 0.09798270893371763,
+          "macro_f1": 0.4324985660140865
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 8290,
+          "accuracy": 0.3929577464788732,
+          "balanced_accuracy": 0.3999672920112536,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": -0.11126760563380284,
+          "macro_f1": 0.38724632937774817
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2558,
+          "n_train": 6442,
+          "accuracy": 0.4499609069585614,
+          "balanced_accuracy": 0.516066556127852,
+          "majority_baseline": 0.4464425332290852,
+          "acc_minus_majority": 0.0035183737294761652,
+          "macro_f1": 0.44163936440377843
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 8534,
+          "accuracy": 0.012875536480686695,
+          "balanced_accuracy": 0.5,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.9742489270386265,
+          "macro_f1": 0.025641025641025644
+        },
+        {
+          "held_out": "xishawan",
+          "n_valid": 2641,
+          "n_train": 6359,
+          "accuracy": 0.3684210526315789,
+          "balanced_accuracy": 0.41415457551300405,
+          "majority_baseline": 0.3778871639530481,
+          "acc_minus_majority": -0.009466111321469184,
+          "macro_f1": 0.34141473470450684
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "all_clips"
+    },
+    {
+      "feature_set": "waves_xi",
+      "features": [
+        "hs",
+        "tp",
+        "xi0_camera",
+        "tan_beta_used",
+        "obliquity_deg"
+      ],
+      "n_clips": 9000,
+      "mean_accuracy": 0.4658160789740752,
+      "mean_balanced_accuracy": 0.4923768167496668,
+      "mean_acc_minus_majority": -0.11818096379002974,
+      "pooled_accuracy": 0.4603333333333333,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 7711,
+          "accuracy": 0.49495733126454616,
+          "balanced_accuracy": 0.43920175133005607,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": 0.04344453064391002,
+          "macro_f1": 0.44855484973208654
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 8358,
+          "accuracy": 0.881619937694704,
+          "balanced_accuracy": 0.6298185941043084,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.034267912772585674,
+          "macro_f1": 0.49243411200958365
+        },
+        {
+          "held_out": "huangcuo",
+          "n_valid": 694,
+          "n_train": 8306,
+          "accuracy": 0.4322766570605187,
+          "balanced_accuracy": 0.43416370106761565,
+          "majority_baseline": 0.4048991354466859,
+          "acc_minus_majority": 0.027377521613832834,
+          "macro_f1": 0.32262195685217376
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 8290,
+          "accuracy": 0.5859154929577465,
+          "balanced_accuracy": 0.5348272379267113,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": 0.08169014084507042,
+          "macro_f1": 0.5208989189954389
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2558,
+          "n_train": 6442,
+          "accuracy": 0.4331508991399531,
+          "balanced_accuracy": 0.49653953627246095,
+          "majority_baseline": 0.4464425332290852,
+          "acc_minus_majority": -0.013291634089132143,
+          "macro_f1": 0.4616475641090642
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 8534,
+          "accuracy": 0.012875536480686695,
+          "balanced_accuracy": 0.5,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.9742489270386265,
+          "macro_f1": 0.02702702702702703
+        },
+        {
+          "held_out": "xishawan",
+          "n_valid": 2641,
+          "n_train": 6359,
+          "accuracy": 0.4199166982203711,
+          "balanced_accuracy": 0.4120868965465158,
+          "majority_baseline": 0.3778871639530481,
+          "acc_minus_majority": 0.04202953426732298,
+          "macro_f1": 0.40690190331892967
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "all_clips"
+    },
+    {
+      "feature_set": "waves_tide",
+      "features": [
+        "hs",
+        "tp",
+        "eta_m",
+        "tide_phase"
+      ],
+      "n_clips": 5652,
+      "mean_accuracy": 0.39868813290151756,
+      "mean_balanced_accuracy": 0.4570697231204603,
+      "mean_acc_minus_majority": -0.2617849466900097,
+      "pooled_accuracy": 0.3989738145789101,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 4363,
+          "accuracy": 0.48332040341349886,
+          "balanced_accuracy": 0.4512157952308656,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": 0.03180760279286271,
+          "macro_f1": 0.4440712189927975
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 5010,
+          "accuracy": 0.6915887850467289,
+          "balanced_accuracy": 0.5606575963718821,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.22429906542056077,
+          "macro_f1": 0.37124567424771077
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 4942,
+          "accuracy": 0.4732394366197183,
+          "balanced_accuracy": 0.3751473023102503,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": -0.03098591549295776,
+          "macro_f1": 0.36360875933269027
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2545,
+          "n_train": 3107,
+          "accuracy": 0.3324165029469548,
+          "balanced_accuracy": 0.3983279216893035,
+          "majority_baseline": 0.443614931237721,
+          "acc_minus_majority": -0.1111984282907662,
+          "macro_f1": 0.2965944834115406
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 5186,
+          "accuracy": 0.012875536480686695,
+          "balanced_accuracy": 0.5,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.9742489270386265,
+          "macro_f1": 0.056338028169014086
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "us_tide"
+    },
+    {
+      "feature_set": "full_phys",
+      "features": [
+        "hs",
+        "tp",
+        "eta_m",
+        "tide_phase",
+        "xi0_camera",
+        "obliquity_deg",
+        "wave_direction",
+        "wind_speed"
+      ],
+      "n_clips": 5652,
+      "mean_accuracy": 0.49258687887378133,
+      "mean_balanced_accuracy": 0.5163267489269225,
+      "mean_acc_minus_majority": -0.16788620071774588,
+      "pooled_accuracy": 0.4869072894550602,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 4363,
+          "accuracy": 0.5329712955779674,
+          "balanced_accuracy": 0.506860895707263,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": 0.08145849495733126,
+          "macro_f1": 0.49432847544998376
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 5010,
+          "accuracy": 0.9236760124610592,
+          "balanced_accuracy": 0.645124716553288,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": 0.007788161993769527,
+          "macro_f1": 0.5385272532511797
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 4942,
+          "accuracy": 0.5788732394366197,
+          "balanced_accuracy": 0.4623839088543022,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": 0.07464788732394367,
+          "macro_f1": 0.44171539961013645
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2545,
+          "n_train": 3107,
+          "accuracy": 0.41453831041257366,
+          "balanced_accuracy": 0.46726422351975944,
+          "majority_baseline": 0.443614931237721,
+          "acc_minus_majority": -0.029076620825147337,
+          "macro_f1": 0.43762137389658734
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 5186,
+          "accuracy": 0.012875536480686695,
+          "balanced_accuracy": 0.5,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.9742489270386265,
+          "macro_f1": 0.06153846153846154
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "us_tide"
+    },
+    {
+      "feature_set": "bhi_only",
+      "features": [
+        "bhi",
+        "cv_y",
+        "g_gap",
+        "o_offshore"
+      ],
+      "n_clips": 9000,
+      "mean_accuracy": 0.4031104915010966,
+      "mean_balanced_accuracy": 0.4842728646652258,
+      "mean_acc_minus_majority": -0.1808865512630083,
+      "pooled_accuracy": 0.42044444444444445,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 7711,
+          "accuracy": 0.3847944142746315,
+          "balanced_accuracy": 0.4795968041380478,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": -0.06671838634600463,
+          "macro_f1": 0.3698783185095494
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 8358,
+          "accuracy": 0.024922118380062305,
+          "balanced_accuracy": 0.3423568863768199,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.8909657320872274,
+          "macro_f1": 0.03427538394094811
+        },
+        {
+          "held_out": "huangcuo",
+          "n_valid": 694,
+          "n_train": 8306,
+          "accuracy": 0.49135446685878964,
+          "balanced_accuracy": 0.5082243160452214,
+          "majority_baseline": 0.4048991354466859,
+          "acc_minus_majority": 0.08645533141210376,
+          "macro_f1": 0.4319076858308253
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 8290,
+          "accuracy": 0.31690140845070425,
+          "balanced_accuracy": 0.3601310350576325,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": -0.1873239436619718,
+          "macro_f1": 0.264529340734928
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2558,
+          "n_train": 6442,
+          "accuracy": 0.3784206411258796,
+          "balanced_accuracy": 0.40198770255687943,
+          "majority_baseline": 0.4464425332290852,
+          "acc_minus_majority": -0.06802189210320564,
+          "macro_f1": 0.35710420130134324
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 8534,
+          "accuracy": 0.6888412017167382,
+          "balanced_accuracy": 0.760144927536232,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.29828326180257503,
+          "macro_f1": 0.2932033263159091
+        },
+        {
+          "held_out": "xishawan",
+          "n_valid": 2641,
+          "n_train": 6359,
+          "accuracy": 0.5365391897008709,
+          "balanced_accuracy": 0.537468380945747,
+          "majority_baseline": 0.3778871639530481,
+          "acc_minus_majority": 0.15865202574782278,
+          "macro_f1": 0.4599379860637331
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "all_clips"
+    },
+    {
+      "feature_set": "bhi_phys",
+      "features": [
+        "bhi",
+        "cv_y",
+        "g_gap",
+        "o_offshore",
+        "hs",
+        "tp",
+        "eta_m",
+        "tide_phase",
+        "xi0_camera"
+      ],
+      "n_clips": 5652,
+      "mean_accuracy": 0.5555126012760687,
+      "mean_balanced_accuracy": 0.4896362661203707,
+      "mean_acc_minus_majority": -0.10496047831545843,
+      "pooled_accuracy": 0.5412243453644727,
+      "cameras": [
+        {
+          "held_out": "currituck",
+          "n_valid": 1289,
+          "n_train": 4363,
+          "accuracy": 0.5453840186190846,
+          "balanced_accuracy": 0.5174802982536876,
+          "majority_baseline": 0.45151280062063615,
+          "acc_minus_majority": 0.09387121799844844,
+          "macro_f1": 0.5054154387500689
+        },
+        {
+          "held_out": "horace",
+          "n_valid": 642,
+          "n_train": 5010,
+          "accuracy": 0.7725856697819314,
+          "balanced_accuracy": 0.6064980608169978,
+          "majority_baseline": 0.9158878504672897,
+          "acc_minus_majority": -0.14330218068535827,
+          "macro_f1": 0.4738437001594897
+        },
+        {
+          "held_out": "jennette",
+          "n_valid": 710,
+          "n_train": 4942,
+          "accuracy": 0.5366197183098591,
+          "balanced_accuracy": 0.4102722427772982,
+          "majority_baseline": 0.504225352112676,
+          "acc_minus_majority": 0.032394366197183055,
+          "macro_f1": 0.38200455637550407
+        },
+        {
+          "held_out": "oakisland",
+          "n_valid": 2545,
+          "n_train": 3107,
+          "accuracy": 0.5045186640471513,
+          "balanced_accuracy": 0.5374814533915508,
+          "majority_baseline": 0.443614931237721,
+          "acc_minus_majority": 0.06090373280943029,
+          "macro_f1": 0.4989563746619681
+        },
+        {
+          "held_out": "tmmc",
+          "n_valid": 466,
+          "n_train": 5186,
+          "accuracy": 0.4184549356223176,
+          "balanced_accuracy": 0.37644927536231887,
+          "majority_baseline": 0.9871244635193133,
+          "acc_minus_majority": -0.5686695278969957,
+          "macro_f1": 0.285928194657138
+        }
+      ],
+      "locked_video_loco_mean": 0.5421,
+      "subset": "us_tide"
+    }
+  ],
+  "best_feature_set": "bhi_phys",
+  "best_mean_accuracy": 0.5555126012760687,
+  "interpretation": [
+    "waves: mean LOCO acc=0.343 (\u0394 vs majority -0.241; locked video CRNN=0.542).",
+    "waves_xi: mean LOCO acc=0.466 (\u0394 vs majority -0.118; locked video CRNN=0.542).",
+    "waves_tide: mean LOCO acc=0.399 (\u0394 vs majority -0.262; locked video CRNN=0.542).",
+    "full_phys: mean LOCO acc=0.493 (\u0394 vs majority -0.168; locked video CRNN=0.542).",
+    "bhi_only: mean LOCO acc=0.403 (\u0394 vs majority -0.181; locked video CRNN=0.542).",
+    "bhi_phys: mean LOCO acc=0.556 (\u0394 vs majority -0.105; locked video CRNN=0.542).",
+    "full_phys beats waves-only by +0.150 mean LOCO accuracy.",
+    "If physics-only LOCO is near the video CRNN mean, domain shift is partly environmental prior shift; if it is near majority baselines only, video geometry still dominates."
+  ]
+}

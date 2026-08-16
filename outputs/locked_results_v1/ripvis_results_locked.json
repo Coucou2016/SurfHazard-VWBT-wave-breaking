@@ -1,0 +1,10 @@
+{
+  "n_videos": 147,
+  "n_with_rip": 89,
+  "n_without_rip": 58,
+  "bhi_rip_mean": 1.0726,
+  "bhi_norip_mean": 1.1806,
+  "auroc_bhi_only": 0.41,
+  "key_finding": "BHI alone AUROC=0.41. Platform mixing confounds. Fixed-camera subset needed.",
+  "note": "Full public RipVIS: 184 videos, 212K frames. Processed subset: 147 videos."
+}

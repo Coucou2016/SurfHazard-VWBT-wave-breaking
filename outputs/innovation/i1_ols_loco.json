@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "features": [
+    "sky_frac_mean",
+    "foam_frac_mean",
+    "blur_laplacian_mean",
+    "pct_ok"
+  ],
+  "coef_standardized": {
+    "sky_frac_mean": -0.44789959215336567,
+    "foam_frac_mean": 0.40653941213623357,
+    "blur_laplacian_mean": 0.1654410644125131,
+    "pct_ok": 0.2402718728371796
+  },
+  "intercept": 0.5420669085704822,
+  "r2": 0.7356625579662652,
+  "n": 7,
+  "note": "n=7; standardized coefficients. Geometry (sky/foam) vs quality (blur, pct_ok).",
+  "residuals": {
+    "currituck": -0.10373887041706231,
+    "horace": -0.06188099283107268,
+    "huangcuo": -0.020254839795122437,
+    "jennette": 0.022272475986644003,
+    "oakisland": 0.06563709563947495,
+    "tmmc": 0.11700992208005767,
+    "xishawan": -0.01904479066291931
+  },
+  "predicted": {
+    "currituck": 0.7189444561424309,
+    "horace": 0.3422548246067736,
+    "huangcuo": 0.570687116452183,
+    "jennette": 0.46505146767532785,
+    "oakisland": 0.4804926932581013,
+    "tmmc": 0.6512304212675818,
+    "xishawan": 0.5658073805909769
+  },
+  "observed": {
+    "currituck": 0.6152055857253685,
+    "horace": 0.2803738317757009,
+    "huangcuo": 0.5504322766570605,
+    "jennette": 0.48732394366197185,
+    "oakisland": 0.5461297888975762,
+    "tmmc": 0.7682403433476395,
+    "xishawan": 0.5467625899280576
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "n_webcoos_rip_records": 10748,
+  "n_vwbt_currituck_clips": 1289,
+  "n_overlap_dates": 19,
+  "n_rip_positive_clips": 295,
+  "rip_prevalence": 0.2289,
+  "models": {
+    "bhi_only": {
+      "auroc": 0.43
+    },
+    "vrcpi_weighted": {
+      "auroc": 0.51
+    },
+    "bhi_hs_tp_logistic": {
+      "auroc": 0.52,
+      "auprc": 0.34,
+      "note": "LOCKED: 5-fold CV. Earlier 0.59 was optimistic."
+    }
+  },
+  "key_finding": "BHI alone AUROC=0.43. BHI+Hs+Tp AUROC=0.52. Tp is dominant factor.",
+  "fix_note": "Earlier versions cited AUROC=0.59. LOCKED value is 0.52. Use 0.52 in manuscript."
+}

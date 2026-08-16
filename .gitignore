@@ -1,0 +1,88 @@
+# === Secrets & credentials (NEVER commit) ===
+accounts/
+.env
+*.env
+.cdsapirc
+.copernicusmarine_credentials
+**/credentials.json
+**/secrets.json
+
+# === Large / local data ===
+data/
+WB_Set_B_jpg/
+**/WB_Set_B_jpg/
+
+# === Media, archives, model weights, arrays ===
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.nc
+*.zip
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.onnx
+*.pkl
+*.pickle
+
+# === Outputs: allow curated subsets only via negation ===
+outputs/*
+!outputs/innovation/
+!outputs/locked_results_v1/
+!outputs/figures/
+
+# Innovation: md / json / csv summaries (exclude logs)
+outputs/innovation/**
+!outputs/innovation/*.md
+!outputs/innovation/*.json
+!outputs/innovation/*.csv
+outputs/innovation/*.log
+outputs/innovation/*.err
+outputs/innovation/*.bak*
+
+# Locked results: md / json / csv (all current CSVs <5 MB)
+outputs/locked_results_v1/**
+!outputs/locked_results_v1/*.md
+!outputs/locked_results_v1/*.json
+!outputs/locked_results_v1/*.csv
+
+# Figures: current PNGs only (no pre-SciencePlots backup)
+outputs/figures/**
+!outputs/figures/*.png
+outputs/figures/backup_pre_scienceplots/
+outputs/figures/_style_smoke_test.png
+
+# === Report PDF / XBeach runtime logs ===
+report.pdf
+xbeach.log
+XBerror.txt
+XBlog.txt
+XBwarning.txt
+
+# === Repos clones / notebook caches ===
+repos/
+notebooks/.ipynb_checkpoints/
+
+# === Python / OS / IDE ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.download.log
+.cursor/
+.vscode/
+*.swp
+*~
+
+# === Optional local overrides ===
+config.local.yaml
+**/local_secrets.*

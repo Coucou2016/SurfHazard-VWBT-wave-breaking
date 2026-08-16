@@ -1,0 +1,41 @@
+{
+  "device": "cuda",
+  "phys_keys": [
+    "hs",
+    "tp",
+    "eta_m",
+    "tide_phase",
+    "xi0_camera",
+    "obliquity_deg"
+  ],
+  "epochs": 1,
+  "seed": 42,
+  "phys_standardize": "train_fold_only",
+  "phys_impute": "train_fold_median",
+  "locked_video_loco_mean": 0.5421,
+  "locked_horace": 0.2804,
+  "mean_fusion_acc": 1.0,
+  "mean_video_only_acc": null,
+  "results": [
+    {
+      "held_out_camera": "currituck",
+      "valid_acc": 1.0,
+      "balanced_acc": 1.0,
+      "macro_f1": 1.0,
+      "n_valid": 32,
+      "n_train": 64,
+      "video_only": false,
+      "epochs": 1,
+      "smoke": true,
+      "majority_acc": 1.0,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 32
+      },
+      "delta_vs_majority_pp": 0.0,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    }
+  ],
+  "note": "Does not overwrite outputs/locked_results_v1/ or losoo_metrics.json. physics_loco_horace.json (2026-08-15) used global z-score and is exploratory only."
+}
