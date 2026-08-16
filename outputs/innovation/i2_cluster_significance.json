@@ -1,0 +1,102 @@
+{
+  "clip_level": {
+    "n_us": 5652,
+    "mean_bhi_low": 1.1797968087923727,
+    "mean_bhi_high": 0.9395552461209202,
+    "delta_low_minus_high": 0.24024156267145247,
+    "mannwhitney_p": 9.000945697740281e-51,
+    "spearman_rho": -0.08261828918713443,
+    "spearman_p": 4.956120793179269e-10
+  },
+  "cluster_bootstrap_camera_day": {
+    "n_camera_days": 262,
+    "n_boot": 5000,
+    "observed_delta": 0.24024156267145247,
+    "boot_mean_delta": 0.23986368138541383,
+    "boot_ci95": [
+      0.11089396421647892,
+      0.3689487557608581
+    ],
+    "boot_p_two_sided_vs_0": 0.0,
+    "fraction_delta_gt_0": 1.0
+  },
+  "day_aggregated_spearman": {
+    "n_camera_days": 351,
+    "mean_clips_per_day": 16.102564102564102,
+    "spearman_rho": -0.04215396885169683,
+    "spearman_p": 0.4311137458498309
+  },
+  "mixed_effects": {
+    "method": "MixedLM_camera_random_intercept",
+    "n": 5652,
+    "n_cameras": 7,
+    "params": {
+      "Intercept": -0.10779213423679423,
+      "C(eta_tercile, Treatment(reference='high'))[T.low]": 0.2294941891526395,
+      "C(eta_tercile, Treatment(reference='high'))[T.mid]": 0.09353340952849033,
+      "Group Var": 0.0
+    },
+    "pvalues": {
+      "Intercept": 0.9999993479732636,
+      "C(eta_tercile, Treatment(reference='high'))[T.low]": 1.179472658919642e-37,
+      "C(eta_tercile, Treatment(reference='high'))[T.mid]": 1.6372637458754075e-07,
+      "Group Var": NaN
+    },
+    "converged": true,
+    "note": "Coefficient C(eta_tercile)[T.low] is low-minus-high contrast vs reference high."
+  },
+  "camera_stratified": {
+    "per_camera": [
+      {
+        "camera": "currituck_hampton_inn",
+        "n_low": 430,
+        "n_high": 430,
+        "delta": 0.03831326976744198,
+        "mannwhitney_p": 2.330434863857503e-05
+      },
+      {
+        "camera": "horace_caldwell",
+        "n_low": 214,
+        "n_high": 202,
+        "delta": 0.1196353638382529,
+        "mannwhitney_p": 0.01791594701131814
+      },
+      {
+        "camera": "jennette_north",
+        "n_low": 68,
+        "n_high": 87,
+        "delta": 0.0532671681879649,
+        "mannwhitney_p": 0.32527313378392864
+      },
+      {
+        "camera": "jennette_south",
+        "n_low": 170,
+        "n_high": 149,
+        "delta": 0.2613133233320174,
+        "mannwhitney_p": 6.933284707233068e-06
+      },
+      {
+        "camera": "oakisland_east",
+        "n_low": 520,
+        "n_high": 405,
+        "delta": 0.4517016910968661,
+        "mannwhitney_p": 4.4948082915732666e-40
+      },
+      {
+        "camera": "oakisland_west",
+        "n_low": 330,
+        "n_high": 442,
+        "delta": 0.19329812372137678,
+        "mannwhitney_p": 1.668133307469672e-18
+      },
+      {
+        "camera": "tmmc_prls",
+        "n_low": 156,
+        "n_high": 154,
+        "delta": 0.3475038173493174,
+        "mannwhitney_p": 3.490579920709587e-15
+      }
+    ],
+    "n_cameras_tested": 7
+  }
+}

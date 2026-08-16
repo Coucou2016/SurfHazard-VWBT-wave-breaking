@@ -212,6 +212,7 @@ hr { border: none; border-top: 1px solid var(--bd); margin: 1.8rem 0; }
 <li style='margin-left:1rem'><a href="#sec-38">7. 不足与展望</a></li>
 <li style='margin-left:1rem'><a href="#sec-42">附录 A｜术语速查</a></li>
 <li style='margin-left:1rem'><a href="#sec-43">附录 B｜关键文件索引</a></li>
+<li style='margin-left:1rem'><a href="#sec-44">ChatGPT/GitHub 复核后的方法学修订（2026-08-16）</a></li>
 </ol>
 </nav>
 
@@ -568,6 +569,14 @@ hr { border: none; border-top: 1px solid var(--bd); margin: 1.8rem 0; }
 <li><code>outputs/innovation/physics_loco_metrics.json</code> — 融合数字</li>
 <li><code>outputs/innovation/i2_tidal_summary.json</code> — 潮汐数字</li>
 <li><code>outputs/figures/fig*.png</code> / <code>fig_i*.png</code> — SciencePlots 插图</li>
+</ul>
+<h2 id="sec-44">ChatGPT/GitHub 复核后的方法学修订（2026-08-16）</h2>
+<ul>
+<li><strong>I2 聚类显著</strong>：相机-日 bootstrap（262 camera-days，5000 次）给出低潮−高潮 ΔBHI 95% CI <strong>[0.105, 0.369]</strong>（p≈0.0004）；日聚合 Spearman ρ=−0.042（p=0.43）——主张是 <strong>三分位对比</strong>，不是连续日尺度单调相关。详见 outputs/innovation/i2_cluster_significance.md。</li>
+<li><strong>同日标签语义</strong>：Currituck 0.270/0.231/0.186 是「该 UTC 日期出现过检测目录正例」的 clip 加权比例，<strong>不是</strong>瞬时离岸流发生率。</li>
+<li><strong>融合措辞</strong>：7 相机均值 ~58.4%（Horace 73.5%，tmmc 17.2%）相对锁定视频 54.21% 为 <strong>描述性对照</strong>（5 epoch vs 20 epoch），同预算消融 <strong>待补充</strong>。</li>
+<li><strong>Sun et al. 2025 JGR Oceans</strong>（doi:10.1029/2024JC022214）已核实并作为过程背景引用；不验证 BHI。</li>
+<li>锁定数字未改：CRNN 54.21%/Horace 28.04%；WebCOOS ~0.52；RipVIS ~0.41；BHI 1.1401。</li>
 </ul>
 </main>
 
