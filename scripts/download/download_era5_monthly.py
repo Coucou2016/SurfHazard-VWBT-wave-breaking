@@ -7,10 +7,14 @@ from pathlib import Path
 
 import cdsapi
 
+# Geographic sites match Yin et al. 2025 / STATUS.md (NOT Waikiki/Huntington).
 SITES = {
-    "C": {"name": "Waikiki", "lat": 21.276, "lon": -157.829},
-    "D": {"name": "Huntington", "lat": 33.655, "lon": -118.005},
-    "E": {"name": "Huangcuo", "lat": 24.431, "lon": 118.132},
+    "A": {"name": "Currituck_OuterBanks", "lat": 36.37, "lon": -75.83},
+    "B": {"name": "OakIsland_NC", "lat": 33.91, "lon": -78.11},
+    "C": {"name": "HoraceCaldwell_TX", "lat": 27.84, "lon": -97.05},
+    "D": {"name": "PointReyes_CA", "lat": 38.04, "lon": -122.99},
+    "E": {"name": "Huangcuo_Xiamen", "lat": 24.431, "lon": 118.132},
+    "F": {"name": "XishaBay_Quanzhou", "lat": 24.88, "lon": 118.65},
 }
 
 VARIABLES = [
