@@ -23,14 +23,11 @@ def main() -> None:
     extracted = root / "data/vwbt/extracted"
     flat = root / cfg["set_b_flat"]
 
-    roots = sorted(extracted.glob("Set_B*"))
-    total = 0
+    roots = [p for p in sorted(extracted.glob("Set_B*")) if p.is_dir()]
+    # prepare_flat expects a list of nested roots
+    total = prepare_flat(roots, flat, link=True, force=args.force)
     for nested in roots:
-        if not nested.is_dir():
-            continue
-        n = prepare_flat(nested, flat, link=True, force=args.force)
-        print(f"{nested.name}: {n} clips linked")
-        total += n
+        print(f"source: {nested.name}")
     print(f"Total prepared under {flat}: {total} new links this run")
 
 

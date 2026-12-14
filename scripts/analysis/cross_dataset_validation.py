@@ -100,6 +100,7 @@ def main() -> None:
         f"Generated: {__import__('datetime').datetime.now().isoformat()}",
         "",
         "## Data Inventory",
+        f"- BHI CSV: `{args.bhi_csv}`",
         f"- BHI Set_B clips: {len(bhi_rows)}",
         f"- BHI Set_A videos: {len(set_a_rows)}",
         f"- RipVIS frames indexed: {len(ripvis_idx)}",
@@ -107,6 +108,13 @@ def main() -> None:
         f"- RipAID images indexed: {len(ripaid_idx)}",
         "",
     ]
+    if bhi_rows and "d_type" in bhi_rows[0]:
+        d_preview = [float(r.get("d_type") or 0) for r in bhi_rows]
+        report.append(
+            f"- d_type mean={float(np.mean(d_preview)):.5f} "
+            f"(nonzero={sum(1 for v in d_preview if v != 0.0)}/{len(d_preview)})"
+        )
+        report.append("")
 
     # ---- 1. BHI distribution analysis by site ----
     if bhi_rows:
@@ -220,7 +228,9 @@ def main() -> None:
     # Write quantitative metrics summary
     metrics_path = args.output_dir / "validation_metrics.json"
     metrics = {
+        "bhi_csv": str(args.bhi_csv).replace("\\", "/"),
         "n_vwbt_clips": len(bhi_rows),
+        "n_ripvis_frames": len(ripvis_idx),
         "n_ripvis_videos": len(ripvis_vidx),
         "n_ripaid_images": len(ripaid_idx),
     }
@@ -233,6 +243,16 @@ def main() -> None:
             "max": float(np.max(bhi_vals_all)),
             "n": len(bhi_vals_all),
         }
+        if "d_type" in bhi_rows[0]:
+            d_vals = [float(r.get("d_type") or 0) for r in bhi_rows]
+            metrics["d_type"] = {
+                "mean": float(np.mean(d_vals)),
+                "std": float(np.std(d_vals)),
+                "min": float(np.min(d_vals)),
+                "max": float(np.max(d_vals)),
+                "n": len(d_vals),
+                "n_nonzero": int(sum(1 for v in d_vals if v != 0.0)),
+            }
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"Metrics saved to {metrics_path}")
 

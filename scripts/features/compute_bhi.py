@@ -81,6 +81,13 @@ def main() -> None:
     parser.add_argument("--max-clips", type=int, default=None)
     parser.add_argument("--resume", action="store_true", help="Skip clips already in output CSV")
     parser.add_argument("--checkpoint-every", type=int, default=100)
+    parser.add_argument(
+        "--output-csv",
+        type=Path,
+        default=None,
+        help="Output CSV path (default: <output_dir>/bhi_features.csv). "
+             "Use a separate file for D_type revision so locked results are not overwritten.",
+    )
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -103,7 +110,10 @@ def main() -> None:
 
     hsv_lo = tuple(cfg["foam_hsv_lower"])
     hsv_hi = tuple(cfg["foam_hsv_upper"])
-    out_csv = out_dir / "bhi_features.csv"
+    out_csv = args.output_csv if args.output_csv else (out_dir / "bhi_features.csv")
+    if not out_csv.is_absolute():
+        out_csv = root / out_csv
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
     done = load_done_clips(out_csv) if args.resume else set()
     rows: list[dict] = []
     if args.resume and out_csv.exists():
