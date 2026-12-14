@@ -88,3 +88,28 @@ Thumbs.db
 # === Optional local overrides ===
 config.local.yaml
 **/local_secrets.*
+
+# === Local scratch / backups (never commit) ===
+.tmp/
+*.tmp
+backups/
+outputs/innovation/loco_ckpts/
+outputs/innovation/*.log
+outputs/innovation/*.err
+
+# === Training-debug residue (superseded; documented in physics_loco_kill_diagnosis.md) ===
+outputs/innovation/physics_loco_mini_*.json
+outputs/innovation/physics_loco_smoke*.json
+outputs/innovation/physics_loco_v2_session_metrics.json
+outputs/innovation/physics_loco_status.json
+outputs/innovation/physics_loco_surv_*.json
+outputs/innovation/physics_loco_survivor_*.json
+outputs/innovation/physics_loco_survivor_*.md
+outputs/innovation/physics_loco_horace.json
+outputs/innovation/physics_loco_currituck.json
+outputs/innovation/physics_loco_huangcuo.json
+outputs/innovation/physics_loco_jennette.json
+outputs/innovation/physics_loco_oakisland.json
+outputs/innovation/physics_loco_tmmc.json
+outputs/innovation/physics_loco_xishawan.json
+outputs/innovation/_surv_strat_harvest.json

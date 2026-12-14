@@ -1,60 +1,48 @@
-# SurfHazard / VWBT Paper 1 — Outline (synthesis, 2026-08-16)
+# Outline (SCI baguwen revision, 2026-11-06)
 
-## Title
-When wave-breaking classifiers leave the camera: domain shift, physical label mismatch, and scale limits for rip-current inference
+**Title:** Camera-held-out validity of shore-video wave-breaking inference for rip-current assessment  
+**Venues:** Environmental Modelling & Software; Coastal Engineering  
+**Contribution:** deployment validity envelope (domain / construct / scale), not a detector SOTA claim
 
-**CE process-leaning alt.:** From tidal breaking heterogeneity to rip-current inference: scale, label, and camera-transfer limits in shore-video observations
+## Section map
 
-## Target
-Preferred: *Environmental Modelling & Software* (methods / evaluation-led) or *Coastal Engineering* (I2-led).  
-Deferred: *Communications Earth & Environment*. Out: Nature / Science Advances.
+1. Introduction  
+   - 1.1 Background and research problem  
+   - 1.2 Previous research and knowledge gap  
+   - 1.3 Objectives and contributions  
+2. Methods  
+   - 2.1 Data and geometry (Table 1)  
+   - 2.2 Validation hierarchy  
+   - 2.3 BHI and water level (Eq. 1)  
+   - 2.4 Iribarren audit (Eq. 2)  
+   - 2.5 Classification and fusion arms (Fig. 1)  
+3. Results  
+   - 3.1 Camera-mean BHI  
+   - 3.2 Domain dependence (Table 2, Fig. 2)  
+   - 3.3 Tide-conditioned BHI (Fig. 3)  
+   - 3.4 Scale mismatch (Table 3, Fig. 4)  
+   - 3.5 Construct mismatch (Fig. 5)  
+   - 3.6 Fusion camera dependence (Table 4, Fig. 6)  
+4. Discussion  
+5. Conclusions (5 numbered findings)  
+6–7. Data / Code availability  
+References (all with DOI)
 
-## One-sentence argument
-In shore-video nearshore monitoring, breaking heterogeneity is tidally organized yet camera-dependent visual breaker classification and physics fusion do not yield uniform cross-camera or event-scale rip inference, using VWBT LOCO, NOAA-tide joins, Iribarren audits, and independent WebCOOS/RipVIS tests — with boundaries set by China-tide absence, a 7-camera analysis subset of VWBT’s 15 cameras / 6 sites, and leak-safe evaluation only.
+## Figure assets
 
-## Organizing claim
-Three validation mismatches: **domain** (camera LOCO), **construct** (visual VWBT vs Battjes ξ₀), **scale** (tide-conditioned BHI ≠ instantaneous rip detector).
+| Fig | File |
+|-----|------|
+| 1 | fig1_study_framework.png |
+| 2 | fig_i1_domain_shift.png |
+| 3 | fig_i2_tidal_modulation.png |
+| 4 | fig_i4_geometry_audit.png |
+| 5 | fig_i3_iribarren.png |
+| 6 | fig_i5_physics_fusion.png |
 
-## Section order
-1. Abstract  
-2. Introduction (observation-system validity; five RQs)  
-3. Data and evaluation design  
-4. Results (evidence ladder)  
-   - 4.1 Overview / BHI distribution  
-   - 4.2 I1 LOCO credibility (+ majority baselines)  
-   - 4.3 I2a CORE tide-conditioned BHI  
-   - 4.4 I2b CORE scale-mismatch falsification (+ locked external AUROCs)  
-   - 4.5 I3 construct mismatch (Iribarren audit)  
-   - 4.6 Fusion stress test (leak-fixed; exploratory leaky appendix)  
-5. Discussion (three mismatches → coastal-video ML implications → limitations)  
-6. Conclusions (four beats + boundary)  
-7. Data / code availability  
-8. References (VERIFIED only)
+## Deliverables
 
-## Figures (SciencePlots; `outputs/figures/`)
-| Paper fig | File | Role |
-|---|---|---|
-| Fig. 1 | `fig1_study_framework.png` | Domain / construct / scale + workflow |
-| Fig. 2 | `fig_i1_domain_shift.png` | LOCO vs majority; view covariates |
-| Fig. 3 | `fig_i2_tidal_modulation.png` | I2 BHI vs tide; Currituck P(rip) |
-| Fig. 4 | `fig4_bhi_ripvis_spatial.png` | External / spatial gap audit (RipVIS) |
-| Fig. 5 | `fig_i3_iribarren.png` | ξ₀ vs VWBT class (empty Surging) |
-| Fig. 6 | `fig_i5_physics_fusion.png` | Video / physics / fusion by camera |
-| Methods | `fig2_breaking_phase_space.png`, `fig3_bhi_extraction.png` | Phase space; BHI schematic |
-| Supp. | `fig_i4_geometry_audit.png` | I4 foam-gap IoU / PR |
-
-## Locked + innovation numbers (primary)
-| Claim | Number |
-|---|---|
-| BHI mean | **1.1401** |
-| CRNN LOCO mean / Horace | **54.21%** / **28.04%** |
-| WebCOOS / RipVIS AUROC | **~0.52** / **~0.41** |
-| I2 BHI low/high | **1.180 / 0.940** (Δ +0.240, perm p=0.0005) |
-| Currituck P(rip) L/M/H | **0.270 / 0.231 / 0.186** |
-| Clip BHI AUROC | **0.471** |
-| Physics-only US LOCO | **55.6%** |
-| Leak-fixed fusion mean | **~58.4%** (Horace clean **73.5%**; tmmc **17.2%**) |
-| Horace leaky fusion | **86.8%** exploratory only |
-
-## Forbidden
-See `outputs/locked_results_v1/DEPRECATED_NUMBERS.md`. Never flip RipVIS 0.41; never primary-cite leaky 86.8%; never claim “BHI detects rips.”
+- `paper/manuscript_draft.md` / `paper/paper.md`  
+- `paper/paper.html`  
+- `paper/SurfHazard_VWBT_manuscript.docx`  
+- Peer review note: `outputs/innovation/sci_polish_peer_review.md`  
+- Backup: `backups/pre_sci_polish_20261106_014536.zip`

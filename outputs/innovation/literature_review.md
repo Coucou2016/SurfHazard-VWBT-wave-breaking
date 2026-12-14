@@ -1,6 +1,6 @@
 # Literature review — verified citations (SurfHazard / VWBT paper 1)
 
-Local verification date: 2026-08-16. Status: **VERIFIED** = title/authors/year/venue/DOI confirmed via publisher, DOI resolver, NOAA IR, CVF, MDPI, AMS, or institutional repository. **UNVERIFIED** = ChatGPT-suggested or incomplete confirmation — do not cite in manuscript until checked.
+Local verification date: 2026-08-16; refreshed 2026-12-14 (2024–2026 additions in section G). Status: **VERIFIED** = title/authors/year/venue/DOI confirmed via publisher, Crossref, DOI resolver, NOAA IR, CVF, MDPI, AMS, arXiv, or institutional repository. **UNVERIFIED** = suggested or incompletely confirmed — do not cite in manuscript until checked.
 
 Locked experimental numbers are local only (see `WEEK1_DECISION.md`); this file is bibliography hygiene.
 
@@ -61,9 +61,9 @@ Locked experimental numbers are local only (see `WEEK1_DECISION.md`); this file 
 
 | Item | Note | Status |
 |---|---|---|
-| Sun et al. 2025 *JGR Oceans* “Comprehensive Assessment… Low-Energy Rip Currents” DOI 10.1029/2024JC022214 | Plausible; **confirm authors/pages before manuscript** | UNVERIFIED |
+| Sun et al. 2025 *JGR Oceans* “Comprehensive Assessment… Low-Energy Rip Currents” DOI 10.1029/2024JC022214 | Authors confirmed 2026-12-14 via AGU page: Sun, Yan; Bian, Xiaodong; Liu, Lulu; Zhu, Daoheng; Li, Zhiqiang. *JGR Oceans* 130(4), e2024JC022214. | **VERIFIED** |
 | Robertson et al. authorship of CE 104902 | Crossref-verified 2026-08-16 (see row 13) | **VERIFIED** — safe to cite |
-| Exact prior of “strict zero-label LOCO on VWBT 3-class types” | ChatGPT: **NOT FOUND** — agree; claim gap narrowly | N/A (gap claim) |
+| Exact prior of “strict zero-label LOCO on VWBT 3-class types” | ChatGPT: **NOT FOUND** — agree; claim gap narrowly. 2026-12-14 refresh: WaveBreakingNet (SSRN 5659491) and Ullah et al. 2026 fusion paper use VWBT but do **not** report camera-held-out evaluation; gap stands | N/A (gap claim) |
 
 ---
 
@@ -72,3 +72,58 @@ Locked experimental numbers are local only (see `WEEK1_DECISION.md`); this file 
 - Any citation without VERIFIED status above.
 - Nature / Science Advances framing papers as style models for *our* AUROC 0.41–0.52 story.
 - Deprecate Bondi/Norderney geography papers as site maps for VWBT A–F (local geography correction already done).
+
+---
+
+## G. 2024–2026 refresh (2026-12-14)
+
+New verified works found by web search on 2026-12-14, grouped by the six requested themes. Entries here are candidates for manuscript citation; only those actually used in the manuscript need to appear in the reference list.
+
+### G1. Shore-video rip-current detection
+
+| # | Title | Authors | Year | Venue | DOI / URL | Relevance | Status |
+|---|---|---|---|---|---|---|---|
+| 24 | Analysis of rip current generation using AI-based detection data | Ishikawa, Shimada, Komine | 2025 | *Coastal Engineering Proceedings* (38), paper 35 | 10.9753/icce.v38.papers.35 | Fixed-camera TinyYOLO flash-rip detection (88% accuracy, 100% recall, 17% precision); links detections to wave conditions | VERIFIED (Crossref) |
+| 25 | Oriented object detection for complex hydrodynamic features: a multi-platform rip current identification system (RipAID) | Català-Gonell, Soriano-González, Sánchez-García, Criado-Sudau, Oliver-Sansó, Kozlov, Alibabaei, Lisani, Fernández-Mora | 2026 | *EGUsphere* preprint | 10.5194/egusphere-2026-1138 | Multi-platform oriented-box detector (YOLOv11n-OBB, mAP50 0.927) + open containerized tool; platform-agnostic framing | VERIFIED (Crossref; preprint, under review) |
+| 26 | A multidimensional approach to manage rip current danger and enhancing safety at beaches | Chand (lead), et al. | 2026 | *Journal of Earth System Science* 135:20 | https://www.ias.ac.in/article/fulltext/jess/135/0020 | India VBMS video + drifters + XBeach + YOLOv5; documents stronger rip transport at lower tide | UNVERIFIED (full author list/pages not confirmed) |
+
+### G2. Wave-breaking type classification
+
+| # | Title | Authors | Year | Venue | DOI / URL | Relevance | Status |
+|---|---|---|---|---|---|---|---|
+| 27 | WaveBreakingNet: a lightweight spatiotemporal deep learning model for video-based nearshore wave breaking type classification | Yin, Cai, Wu, Qi, Li, Chen | 2025 | SSRN preprint | 10.2139/ssrn.5659491 | VWBT-team lightweight model with LiteWaveViT backbone and on-site deployment; **no camera-held-out evaluation reported** | VERIFIED (SSRN page; preprint only) |
+| 28 | Objective wave breaker type classification from flume video using 3D CNNs across multiple plane slopes (WaBViC) | Yun, Kim, Shin, Do | 2026 | *Applied Ocean Research* 176:105284 | 10.1016/j.apor.2026.105284 | Flume 3D-CNN breaker typing; reliability affected by image quality and viewing geometry; compares with χ- and ξ₀-based frameworks | VERIFIED (Crossref) |
+
+### G3. Physics-guided / fusion deep learning for environmental video
+
+| # | Title | Authors | Year | Venue | DOI / URL | Relevance | Status |
+|---|---|---|---|---|---|---|---|
+| 29 | A hybrid visual-physical-environmental feature fusion framework for nearshore wave breaking classification using coastal video and ERA5 data | Ullah, Dong, Liu, Iqbal, Meng, Ullah, Butt, Fiaz, Guo | 2026 (online); print 2027 | *Ocean Engineering* 376:129914 | 10.1016/j.oceaneng.2026.129914 | Closest direct competitor: video + ERA5 physics fusion on VWBT task; standard split reported, **no camera-held-out panel** | VERIFIED (Crossref) |
+| 30 | HPC-enabled video-based coastal wave parameter estimation using V-JEPA and deep spatiotemporal learning | Kamagata, Jat, Gamundani, Paramasivam, Sani, Zakariyya | 2026 | arXiv preprint | arXiv:2607.11998 | Sensor-free Hs/Tp/direction from video with Airy-dispersion constraint; explicit geographically held-out test scenes | VERIFIED (arXiv page; preprint) |
+| 31 | Physics-guided spatiotemporal learning for coastal wave peak period estimation from video | (authors on arXiv page) | 2026 | arXiv preprint | arXiv:2606.13302 | Physics-guided Tp estimation; scene-level stratified held-out split to avoid leakage | UNVERIFIED (author list not recorded) |
+
+### G4. Cross-camera / cross-site generalization for coastal ML
+
+| # | Title | Authors | Year | Venue | DOI / URL | Relevance | Status |
+|---|---|---|---|---|---|---|---|
+| 32 | Covariance-balanced source-free dual self-supervised learning for tsunami-related anomaly detection in coastal video | (authors in ASCE PDF) | 2026 | *Int. J. Disaster Risk Reduct.* / ASCE coastal risk journal | https://pubs2.ascee.org/index.php/IJRCS/article/download/2959/pdf | Coastal CCTV domain-shift factors (morphology, lighting, tide) treated explicitly; single-site limitation acknowledged | UNVERIFIED (venue/authors not confirmed) |
+
+### G5. Tidal modulation of rip currents and surf hazards
+
+| # | Title | Authors | Year | Venue | DOI / URL | Relevance | Status |
+|---|---|---|---|---|---|---|---|
+| 33 | Semi-empirical forecast modelling of rip-current and shore-break wave hazards | Castelle, Dehez, Savy, Liquet, Carayon | 2025 | *Natural Hazards and Earth System Sciences* 25(7):2379–2397 | 10.5194/nhess-25-2379-2025 | Physics-informed rip hazard model; hazard maximized at **lower tidal elevations**, validated against lifeguard-perceived hazard — direct process support for the I2 sign | VERIFIED (Crossref) |
+| 34 | Usage of camera system to monitor the rip current characteristics along Kata Noi Beach, Phuket Province | (Thai authors) | 2025 | *Burapha Science Journal* | https://li05.tci-thaijo.org/index.php/buuscij/article/view/722 | Fixed CCTV + drone: channel rips most visible during ebb tides; tide-cycle control of rip visibility | UNVERIFIED (authors/DOI not confirmed) |
+
+### G6. Breaking heterogeneity / surf-zone optical indices
+
+No 2024–2026 work found computing an alongshore breaking-heterogeneity index comparable to BHI; closest are wave-by-wave U-Net breaking maps (row 9–10) and the flume geometry-sensitivity result (row 28), which independently supports the I1 finding that viewing geometry dominates cross-camera transfer.
+
+---
+
+## H. Implications for topic choice (2026-12-14)
+
+1. **The core “deployment validity envelope” topic is unchanged and still unoccupied.** The two closest 2026 competitors (WaveBreakingNet; Ullah et al. fusion) evaluate on the same VWBT task but neither reports a camera-held-out panel, a majority-baseline reading, a construct audit against ξ₀, or an event-scale external test. The gap claimed in §1.2 of the manuscript survives the 2024–2026 refresh.
+2. **The fusion ablation (video-only vs fusion at matched 5-epoch schedule) is now required, not optional.** Ullah et al. (2026) claim hybrid fusion gains on the standard split; without a matched-schedule camera-held-out ablation, a reviewer can ask whether the present fusion result is a real gain or an epoch-count artifact.
+3. **New citations worth adding to the manuscript**: Ullah et al. 2026 (fusion competitor, Related work + Discussion), Yun et al. 2026 (viewing-geometry sensitivity, Discussion), Castelle et al. 2025 (tide sign, Results 3.3), Català-Gonell et al. 2026 preprint (platform-agnostic detection trend, Introduction; mark as preprint), Ishikawa et al. 2025 (fixed-camera operational detection, Introduction). Preprints should be flagged as such or omitted if the venue requires it.
+4. **Do not chase**: tsunami-anomaly SSL (different task), RipAID benchmark adoption (would require new labels), China tides and WebCOOS archive (still Paper 2).
