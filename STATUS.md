@@ -1,106 +1,188 @@
-# SurfHazard 执行状态（2026-08-14 恢复）
+# SurfHazard 执行状态（2026-12-14 surv_strat **7/7 完成**）
 
-项目已从 `D:\Projects\20260522-Video-dataset-wave-breaking` **迁移到**
-`I:\Projects\20260522-Video-dataset-wave-breaking`。
-YAML 中的 `project_root` 改为相对路径 `"."`；脚本通过 `scripts/project_paths.py`
-（`Path(__file__)` 向上查找 `config.yaml`）解析根目录，不再写死盘符。
+项目根目录：`I:\Projects\20260522-Video-dataset-wave-breaking`
+（旧路径 `D:\Projects\...` 已不存在；脚本经 `scripts/project_paths.py` 解析相对根目录。）
 
 锁定数字只允许来自 `outputs/locked_results_v1/`。禁止引用见
 `outputs/locked_results_v1/DEPRECATED_NUMBERS.md`。
 
-## 已完成（Day 0 + Week 1 + Week 2 余项 + Week 3 抽流）
+## 2026-12-14 (下午) V2 论文 — 匹配 5-epoch 消融 **完成 14/14**
 
-- [x] VWBT Set_A / Set_B 站点 A–F 已在 `data/vwbt/extracted/`（Set_A mp4 stem = **9000**）
-- [x] ERA5 逐 clip CSV（9000 行，100% 匹配）
-- [x] BHI 全量 9000 clips → `outputs/bhi/bhi_features.csv`（锁定均值 **1.1401**；当时 `d_type=0`）
-- [x] CRNN leave-one-camera-out 20 epoch（锁定均值 **54.21%**，Horace **28.04%**）
-- [x] WebCOOS 相机目录 + Currituck rip-detection 10748 条
-- [x] RipVIS 索引 / 视频级 BHI 子集（未解压 6.7GB `sampled_images.zip`）
-- [x] XBeach smoke12 输入（现有 `params.txt` 已含 `thetamin`/`thetamax`；生成模板已补上）
-- [x] Currituck real 4 情景已跑出 `xboutput.nc`；已用 netCDF4 从 `u_mean`/`zs_mean` 抽流（历史 JSON 的瞬时 `u_max=NaN` 是因为当时没读 mean 变量）
-- [x] **地理纠正**：Figshare 包 A–F ≠ Bondi/Manly/Waikiki/Huntington/Norderney  
-      来源：Yin et al. 2025 *Scientific Data* Table 1–2 + WebCOOS 目录
-  - A n=1999：Currituck Hampton Inn + Jennette N/S（Outer Banks, NC）
-  - B n=2558：Oak Island E/W（NC）
-  - C n=642：Horace Caldwell Pier（Port Aransas, TX）
-  - D n=466：`tmmc_prls` = Point Reyes National Seashore, CA（WebCOOS 页面确认）
-  - E n=694：Huangcuo / 黄厝, Xiamen
-  - F n=2641：Xisha Bay / 西沙湾, Quanzhou（**不是** Norderney，也不是黄厝）
-- [x] `vwbt_master_metadata.csv` 重建：`has_set_a=True` **9000/9000**，`site=?` **0**，lat/lon 全填
-- [x] NOAA 潮位改为真实站点（2023–2025 逐时预测）：
-  - Duck FRF `8651370`（Currituck）
-  - Oregon Inlet `8652587`（Jennette）
-  - Southport `8659084`（Oak Island）
-  - Port Aransas `8775237`（Horace Caldwell）
-  - Point Reyes `9415020`（tmmc_prls）
-- [x] `D_type` 改为泡沫空间/时间熵（不再因单一 VWBT 类别而置零）；70 clip 敏感性已写
-- [x] 独立标签 vRCPI（按日期/视频 GroupKFold）→ `outputs/vrcpi_model/vrcpi_independent_report.md`
-- [x] **Week 2 WebCOOS**：token 已写入 gitignored `accounts/.env`（未入仓库）；API smoke test 通过（84 cameras）
-- [x] 窗口 stills（非百万图归档）：**151** 张（Currituck 142 / Jennette 6 / Oak Island 3），**38** 个日期（19 overlap + 19 non-rip）
-- [x] 全 FOV 空间 BHI → `outputs/validation/webcoos/webcoos_window_bhi.csv`；报告 `webcoos_fov_bhi_report.md`
-      - 最近邻 ±30 min vs rip：AUROC **0.5875** / AUPRC 0.384（n=142，pos=43）
-      - 同日历日：AUROC **0.5974** / AUPRC 0.482（pos=54）
-      - 对照锁定 VWBT-clip BHI+Hs+Tp **0.52**（实验不同：stills + 仅空间 BHI，无 Hs/Tp）。**未覆盖** `outputs/locked_results_v1/`
-- [x] **Week 2 RipVIS Fig 4（空间一致性，补充实验）**
-  - 官方 `RipVISv1.8.4_dataset_info.pdf` Source：本机索引 148 条中 internet 56 / unibuc 54 / unknown 28 / de_silva 10
-  - 平台（论文映射，不编造）：`drone_or_phone` 54（Unibuc），`unknown` 94，**官方 fixed_camera = 0**
-  - 磁盘 mp4=182（train 111 / val 35 / test 36）；索引 148；COCO train+val 处理后 **111** 视频（test 无 mask，不进 AUROC）
-  - 视频级（train/val）：BHI AUROC **0.36**；G_gap AUROC **0.60**。低运动 proxy n=37 全是 rip，**无法算 fixed-cam AUROC**
-  - 空间：has_rip n=89，沿岸 column IoU 均值 **0.35** / 中位 0.34，precision-at-gap 0.43，recall-at-gap 0.74
-  - 图：`outputs/figures/fig4_bhi_ripvis_spatial.png` (+pdf)。锁定混合平台 AUROC **0.41 未覆盖**
-- [x] **RipAID 补充**（非主结果）：2815 图，COCO pos=1527 / neg=1288；分层抽样 n=800。BHI AUROC **0.43**（D_type 0.57，G_gap 0.49）
-- [x] **Week 3 netCDF 抽流**（未新跑 xbeach；不是 324 情景）：`outputs/simulation/currituck_real_extracted_flow.csv`
-  - 符号：x=0 离岸边界，x 向岸增大；u>0 向岸，u<0 离岸；`u_offshore_max=max(-u)`。无 `v`
-  - u_offshore_max：low_swell 0.0027 / median **0.181** / high 0.017 / storm 0.016 m/s
-  - setup_grad_max：low_swell 9.3e-4（最大）；其余 ~1.7–3.6e-5
+**Matched video-only vs fusion ablation：PASS。** 单一次干净确定性运行（resilient epoch-checkpoint runner，seed 42，train-fold-only 标准化），7 相机 × 2 臂全部完成。
 
-## 旧文件保留但不要再用
+| 指标 | 值 |
+|------|----|
+| **video-only mean（5ep）** | **0.5410** |
+| **fusion mean（5ep）** | **0.5750** |
+| **fusion − video** | **+3.40 pp**（强相机依赖：horace +32.1 / jennette +19.7；tmmc −20.8 / huangcuo −6.5 / xishawan −4.6） |
 
-- `data/tides/waikiki_1612340_tides.csv`、`huntington_9410680_tides.csv`  
-  **相机对不上**：当时按错误的 Waikiki/Huntington 映射下载。说明见 `data/tides/README_STATION_MATCH.md`。
-- NDBC 浮标 51201 / 46025 同理（夏威夷 / 南加州），不是 NC/TX/CA Point Reyes。
-- `outputs/vrcpi_model/vrcpi_model_report.md` 中 AUROC=1.00 为伪标签循环，**禁止入文**。
+- 数据：`outputs/innovation/physics_loco_compare_7cam_5ep_v2.ndjson`（14 行）→ `physics_loco_compare_metrics.json` + `physics_loco_compare_7cam_5ep_summary.csv`
+- 运行说明/命令/环境/种子/确定性验证：`outputs/innovation/v2_new_analysis.md`
+- 确定性：currituck video_only 三次独立进程均 = **0.6369**（bit-exact）
+- 论文 Table 4 / Fig. 6 / §3.5 / §4 / Conclusion 5 已更新；移除“非匹配消融”保留措辞
+- 关键操作事实：训练进程 RSS 恒定 ~1163MB，**无内存/时间系统杀**；早前“被杀”系 Cursor Shell ~480s 自动后台化阻断了我的前台调用。用后台进程跑即可，epoch-checkpoint 为安全网
+- 历史 `surv_strat` capped 数字（VO 0.4811 / fu 0.6348）**勿**用于论文——论文用本干净匹配表
 
-## 进行中 / 仍阻塞
+## 2026-12-14 本会话结论
 
-- [x] **物理量 LOCO（2026-08-15）**：`bhi_phys` 均值 **55.6%**（US n=5652）；Horace 表格 77.3% vs 视频 28%。见 `outputs/innovation/i_phys_loco_report.md`
-- [x] **D_type 敏感性扩大到 n=210**：均值 ΔBHI≈+0.10；不替换锁定 1.1401。`outputs/innovation/bhi_dtype_revision_n210.md`
-- [x] 视频+物理融合 CRNN：Horace 5-epoch compare **exploratory only**（全局 z-score；86.8%）→ `physics_loco_horace.json`
-- [x] **全 7 相机 physics-fusion LOCO 5ep seed=42（train-fold standardize）完成**
-  - mean fusion acc **58.4%**（vs locked video 54.2%；不覆盖 locked）
-  - Horace clean **73.5%**（bal 0.51；−18.1 pp vs majority 91.6%）— 低于 leaky 86.8%
-  - tmmc **17.2%**（−81.5 pp vs 98.7% Surging majority；bal 0.58）
-  - 见 `outputs/innovation/physics_loco_metrics.json`
-- [x] **创新点 I1–I4（2026-08-15）**：决策见 `outputs/innovation/WEEK1_DECISION.md`。I2=**CORE**
-- [ ] WebCOOS **video-archive** 仍未下
-- [ ] CDS `~/.cdsapirc` ERA5 网格；Copernicus Marine 凭证
-- [ ] RipVIS `sampled_images.zip` 解压（~6.7 GB）
-- [ ] **9000 clip BHI 重算**（新 `D_type`）；锁定均值 1.1401 暂不替换
-- [ ] 220 张人工泡沫验证仍待
-- [ ] China 站点无 NOAA CO-OPS
-- [ ] `report.html` 重生成
-- [ ] multi-seed / 20-epoch fusion；physics shuffle control（可选）
-- [x] ChatGPT 咨询（2026-08-16）：`outputs/innovation/chatgpt_consultation_log.md`
+| 任务 | 状态 |
+|------|------|
+| Core data 7/7 | **保持完成**（~55+ GB） |
+| BHI D_type 全量重算 | **完成 9000/9000** → `outputs/bhi/bhi_features_dtype_rev.csv`（**未**覆盖锁定） |
+| RipVIS `sampled_images.zip` | **已完成解压** + `sampled_images_index.csv`（18389） |
+| CDS ERA5 月网格 | **E/2024-02 已落盘**（253785 B）；**E/2024-03 已提交** job `1a810631…` + waiter PID **42280**（一次一个） |
+| Physics LOCO v2 | **mini 7/7**；**surv** 7/7（**unsafe**）；**surv_strat 7/7**（分层 cap 后可引 6-cam excl. tmmc） |
+| Cross-dataset validation | **已刷新**（dtype_rev）→ `outputs/validation/dtype_rev/` |
+| WebCOOS curated | **5/5 相机 ok**：18 clips / ~2.74 GB（含 oak_island + hampton_inn_vb 补窗） |
+| Copernicus Marine | smoke OK + **扩窗** → `wave_subset_huangcuo_2024w1w2.nc`（124 KB，01–14） |
 
-## 凭证（需用户）
+### BHI D_type 终值（2026-12-14 ~14:18）
 
-- WebCOOS API token：**已配置**（`accounts/.env`，gitignored）
-- CDS ~/.cdsapirc
-- Copernicus Marine（可选）
+- 输出：`outputs/bhi/bhi_features_dtype_rev.csv`（n=**9000**；MD5 ≠ locked）
+- 锁定对照（勿替换）：locked mean **bhi=1.1401**, **d_type=0**
+- 修订：mean **bhi=1.23913**, **d_type=0.49527**（std d_type≈0.125）
+- 按 breaking_type（count / mean bhi / mean d_type）：
+  - Plunging 3000 / 1.2011 / 0.5240
+  - Spilling 3000 / 1.1531 / 0.5011
+  - Surging 3000 / 1.3632 / 0.4606
+- 进度文件终态：`outputs/bhi/bhi_dtype_rev_progress.json`
 
-## 本次恢复计划对照
+### RipVIS
 
-| 项 | 状态 |
-|----|------|
-| Day 0 路径 / 地理 / 元数据 / DEPRECATED / STATUS | 完成 |
-| Week 1 D_type 定义 + 小样本敏感性 | 完成（未跑 9000） |
-| Week 1 独立标签 vRCPI | 完成（未覆盖 locked JSON） |
-| Week 1 真实站点潮位 | 完成 |
-| Week 1 XBeach thetamin 模板 | 完成（现成 smoke12 已有；生成器已补） |
-| Week 1 netCDF 抽流 | **完成**（netCDF4；`u_mean`；4 情景，非 324） |
-| Week 2 WebCOOS token + 窗口 stills + FOV-BHI | 完成（151 stills；未下 video-archive） |
-| Week 2 RipVIS Fig 4 空间一致性 | **完成（补充）**：官方 fixed_camera=0；BHI AUROC 0.36 / G_gap 0.60；IoU 0.35；锁定 0.41 未动 |
-| Week 2 RipAID 补充 | **完成（非主结果）**：n=800，BHI AUROC 0.43 |
-| Week 3 新 xbeach 跑 | 未做（`xbeach` 不在 PATH） |
-| 论文改写（内审草稿） | **完成**（HTML 未重生成；9000 BHI / 220 foam / CDS / video-archive 仍开） |
-| 9000 BHI 重算 / 220 foam / CDS / video-archive | **仍开** |
+- `train/sampled_images.zip` Expand-Archive **DONE**（`outputs/bhi/ripvis_extract_done.txt`）
+- **18389** jpg；索引：`data/ripvis/sampled_images_index.csv` + 既有 `ripvis_index.csv` **46576** frames
+
+### ERA5 / CDS
+
+**库存（`data/era5/`，2026-12-14 ~15:11 CST）**
+
+| 文件 | 字节 | 备注 |
+|------|------:|------|
+| `era5_smoke_huangcuo_20240101.nc` | 25705 | smoke |
+| `era5_E_Huangcuo_2024_01.nc` | 261541 | 旧命名；磁盘为 ZIP（oper+wave） |
+| `era5_E_Huangcuo_Xiamen_2024_02.nc` | **253785** | **已落盘**；ZIP（oper+wave），与 Jan 同形态 |
+| `era5_E_Huangcuo_Xiamen_2024_03.nc` | — | **未到**；已排队 |
+
+- **E/2024-02 完成**：job `1ece58ae-b57e-4cf7-8b6b-98811606620d` → `successful`（~07:02Z）；原 waiter PID 68924 在 results 解析处 bug（`asset.value` 当 URL）；已手动下载 ZIP 落盘后杀旧 waiter
+- **E/2024-03 已提交（仅此一个）**：job `1a810631-488d-4b09-be7d-deb0860bb7b6`（created 07:11Z，`accepted`）
+  - waiter：**PID 42280** → `wait_cds_job_download.py --job-id 1a810631… --out …_2024_03.nc`
+  - 日志：`outputs/era5_E_2024_03_wait.log` / `.out`；job JSON：`outputs/era5_E_2024_03_job.json`
+- waiter 脚本已修：递归找 `href`、保留 CDS ZIP 原样；支持 `--job-id/--out/--log`
+- **下一步**：等 03 落盘且 size 正常后，再 **一次一个** 提下一月/下一站；勿并行 CDS
+- 若 `accepted` 自 `updated` 起 >6h 无进展：记入本 STATUS 后停（勿 spam）
+
+### Physics LOCO v2
+
+- **诊断**：全折 `EXITCODE=-1` → `outputs/innovation/physics_loco_kill_diagnosis.md`
+- **mini**：`--max-train 512 --epochs 2` → 7/7；mean≈**0.7623**（不可当论文数字）
+- **survivor `surv`（历史；citation-unsafe）**：前缀 `[:max_n]` + CSV 按类排序 → 4 折 maj=1.0
+  - raw mean VO **0.4475** / fusion **0.5692** — **勿引用**
+  - 审计：`outputs/innovation/physics_loco_survivor_integrity.md` + `physics_loco_survivor_summary.md`
+- **`surv_strat`（完成 7/7；post-fix）**：分层 `cap_fold_lists()` + `--run-tag surv_strat`
+  - 预算同 survivor：`--epochs 3 --max-train 2048 --max-valid 256 --batch-size 8 --ckpt-every 64`
+  - 墙钟：2026-12-14 **15:13–15:50**；**无需 relaunch**（每 cam ~5 min，1 attempt）
+  - 环境：`force-prompting`（CUDA）；`vwbt-case` 为 CPU torch → `blocked_no_cuda`
+  - 冒烟：`scripts/models/test_cap_fold_lists.py` **ALL PASS**；日志可见 valid 三类混入（非 256/0/0）
+  - **citation-preferred mean（excl. tmmc，n=6）**：VO **0.4811** / fusion **0.6348**（Δ **+15.36** pp）；raw7=0.4487/0.5926
+  - tmmc 仍近单类 valid 0/3/253（maj≈0.99）→ **必排除**
+  - 汇总：`outputs/innovation/physics_loco_surv_strat_summary.md` + `physics_loco_surv_strat_incremental.json`
+  - 勿覆盖 `outputs/locked_results_v1/`；仍为 capped 3ep，勿盲 vs locked 全折
+- 未 capped 的 5ep 全折仍阻塞；`surv_strat` 为 citation-safer 的 capped 近全量路径
+
+### Cross-dataset validation（dtype_rev）
+
+- 输入：`outputs/bhi/bhi_features_dtype_rev.csv`（非 locked 零 d_type）
+- 输出：`outputs/validation/dtype_rev/validation_metrics.json`
+  - mean **bhi=1.23913**, **d_type=0.49527**（n=9000；d_type nonzero 8711）
+- 副本：`outputs/validation/validation_metrics_dtype_rev.json` + `cross_dataset_report_dtype_rev.md`
+
+### WebCOOS
+
+- Token OK；策展：`scripts/webcoos/download_curated_video_archive.py`（已改空相机日期窗）
+- 补空：`scripts/webcoos/retry_empty_cams.py` → `outputs/webcoos_empty_cams_retry.log`
+- 索引重建：`data/webcoos/video_archive_curated/webcoos_video_archive_index.csv`
+- **18 files / ~2.74 GB**（5 相机全 ok）：
+  - hampton_inn_corolla 3 / 243 MB（2024-01-15）
+  - jennette_north 6 / 880 MB
+  - jennette_south 3 / 1005 MB
+  - **oak_island 3 / 292 MB**（窗 `202411181200–1230`；旧 20240115 当日 0 clips）
+  - **hampton_inn_vb 3 / 317 MB**（窗 `202605151200–1230`；inventory 仅自 **2026-02-03**）
+
+### Copernicus Marine
+
+- `copernicusmarine==2.5.2`；凭证 OK
+- smoke：`wave_subset_huangcuo_2024w1.nc`（76010 B，01–07）
+- 扩窗：`wave_subset_huangcuo_2024w1w2.nc`（124394 B，同 bbox，**01–14**）via `scripts/download/expand_cmems_subset.py`
+- 报告：`data/copernicus/cmems_attempt_report.md`
+
+## Core completeness：7/7（100%）
+
+| 数据集 | 约 GB |
+|--------|------:|
+| RipVIS | 27+（含 sampled_images 解压） |
+| VWBT | ~15.6 |
+| RipAID | ~12 |
+| Bathymetry | 0.25 |
+| WebCOOS | 增长中（策展 clips） |
+| **合计 data/** | **~55+** |
+
+## 进行中（勿随意杀）
+
+- [x] BHI D_type 9000（`bhi_features_dtype_rev.csv`）
+- [x] WebCOOS curated **5/5**（含 oak_island / hampton_inn_vb 补窗）
+- [x] CMEMS 扩窗 `2024w1w2`
+- [x] ERA5 E/2024-02 落盘（253785 B）
+- [ ] ERA5 waiter PID **42280**：E/2024-03 job `1a810631…`（**勿并行 submit**）
+- [x] Physics LOCO **survivor surv 7/7**（unsafe；见 integrity）
+- [x] Physics LOCO **surv_strat 7/7**（15:13–15:50；分层 cap；见 `physics_loco_surv_strat_summary.md`）
+
+## 仍打开 / 阻塞
+
+- [ ] ERA5 E/2024-03 排队中（job `1a810631…`）；落盘后再顺序下一月/站（一次一个）
+- [ ] 未 capped 全折 Physics LOCO（EXITCODE=-1）；mini+surv+surv_strat capped 已完成；勿盲重启 5ep 全折
+- [x] 分层 cap 重训 **surv_strat 7/7**（cite excl. tmmc：VO 0.4811 / fu 0.6348）；旧 **surv** raw mean 仍不可引用
+- [ ] D_type 9000 vs locked 1.1401：**侧写已完成，不自动替换 locked**
+- [ ] GEBCO 门户手动；220 张泡沫验证；China 潮位；XBeach PATH
+
+## 凭证（勿提交）
+
+| 服务 | 状态 |
+|------|------|
+| WebCOOS | 可用 |
+| CDS ERA5 | `~/.cdsapirc`；E/02 已落盘；E/03 job `1a810631…` + waiter 42280 |
+| Copernicus | 键在 `.env`；smoke + 2 周扩窗 OK |
+| HuggingFace | RipVIS 已落盘 |
+
+## 环境
+
+- 特征/下载：`conda activate vwbt-case` / `D:\miniforge3\envs\vwbt-case\python.exe`
+- GPU CRNN：`D:\miniforge3\envs\force-prompting\python.exe`
+- Temp：`$env:TEMP=$env:TMP='C:\Users\Administrator\AppData\Local\Temp'`（或项目 `.tmp`）
+
+## 监控命令
+
+```powershell
+cd I:\Projects\20260522-Video-dataset-wave-breaking
+$env:TEMP=$env:TMP='C:\Users\Administrator\AppData\Local\Temp'
+$py='D:\miniforge3\envs\vwbt-case\python.exe'
+
+# BHI final
+Get-Content outputs\bhi\bhi_dtype_rev_progress.json
+& $py -c "import pandas as pd; df=pd.read_csv('outputs/bhi/bhi_features_dtype_rev.csv'); print(len(df), df[['d_type','bhi']].mean().to_dict())"
+
+# ERA5 waiter (E/2024-03 only; do NOT parallel-submit)
+Get-Content outputs\era5_E_2024_03_wait.log -Tail 20
+Get-Process -Id 42280 -EA SilentlyContinue
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'wait_cds_job_download' }
+Get-ChildItem data\era5
+Test-Path data\era5\era5_E_Huangcuo_Xiamen_2024_03.nc
+
+# WebCOOS / CMEMS
+Import-Csv data\webcoos\video_archive_curated\webcoos_video_archive_index.csv | ft
+Get-ChildItem data\copernicus\*.nc | ft Name,Length
+Get-Content data\copernicus\cmems_attempt_report.md
+
+# LOCO survivor (DONE 7/7; do not restart uncapped full LOCO)
+Get-Content outputs\innovation\physics_loco_survivor_summary.md
+Get-Content outputs\innovation\physics_loco_survivor_incremental.json -TotalCount 40
+```

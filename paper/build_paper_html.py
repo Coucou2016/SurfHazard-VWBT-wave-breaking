@@ -21,76 +21,55 @@ FIGURES = [
     {
         "id": "fig1",
         "file": "fig1_study_framework.png",
-        "label": "Figure 1",
+        "label": "Fig. 1",
         "caption": (
-            "Study framework: three validation mismatches (domain / construct / scale) "
-            "and the diagnostic workflow on VWBT, NOAA CO-OPS tides, and independent rip labels."
+            "Study framework. Domain, construct, and scale validity tests applied to VWBT "
+            "breaker clips, water-level joins, and independent rip labels."
         ),
-    },
-    {
-        "id": "figM1",
-        "file": "fig2_breaking_phase_space.png",
-        "label": "Methods Figure M1",
-        "caption": "Environmental phase space of VWBT clips (ERA5 Hs and Tp) by camera group.",
-    },
-    {
-        "id": "figM2",
-        "file": "fig3_bhi_extraction.png",
-        "label": "Methods Figure M2",
-        "caption": "BHI extraction schematic: foam mask and alongshore breaking-probability profile.",
     },
     {
         "id": "fig2",
         "file": "fig_i1_domain_shift.png",
-        "label": "Figure 2",
+        "label": "Fig. 2",
         "caption": (
-            "I1 domain shift: leave-one-camera-out CRNN accuracy versus majority-class baselines "
-            "and view/appearance covariates (SciencePlots regeneration)."
+            "Leave-one-camera-out CRNN accuracy relative to held-out majority-class baselines, "
+            "with camera-level view covariates."
         ),
     },
     {
         "id": "fig3",
         "file": "fig_i2_tidal_modulation.png",
-        "label": "Figure 3",
+        "label": "Fig. 3",
         "caption": (
-            "I2 CORE: tide-conditioned BHI on US cameras (n = 5,652) and Currituck same-date "
-            "rip prevalence by water-level tercile."
+            "Tide-conditioned Breaking Heterogeneity Index and Currituck same-date rip-catalog "
+            "fraction across water-level terciles."
         ),
     },
     {
         "id": "fig4",
-        "file": "fig4_bhi_ripvis_spatial.png",
-        "label": "Figure 4",
+        "file": "fig_i4_geometry_audit.png",
+        "label": "Fig. 4",
         "caption": (
-            "External / spatial audit on RipVIS: foam-gap geometry versus annotated rip masks "
-            "(locked video-level BHI AUROC 0.41 unchanged)."
+            "RipVIS foam-gap geometry check against instance masks: intersection over union, "
+            "precision, and recall across thresholds."
         ),
     },
     {
         "id": "fig5",
         "file": "fig_i3_iribarren.png",
-        "label": "Figure 5",
+        "label": "Fig. 5",
         "caption": (
-            "I3 construct audit: ξ₀ versus VWBT visual class under camera-inverted tanβ*; "
-            "empty Iribarren Surging column (max ξ₀ = 1.07)."
+            "Iribarren construct check. Visual VWBT classes compared with regimes implied by "
+            "the offshore Iribarren number in Eq. (2)."
         ),
     },
     {
         "id": "fig6",
         "file": "fig_i5_physics_fusion.png",
-        "label": "Figure 6",
+        "label": "Fig. 6",
         "caption": (
-            "Leak-fixed video / physics / fusion leave-one-camera-out accuracies versus "
-            "majority and chance baselines (mean fusion ~58.4%; Horace clean 73.5%; tmmc 17.2%)."
-        ),
-    },
-    {
-        "id": "figS1",
-        "file": "fig_i4_geometry_audit.png",
-        "label": "Supplementary Figure S1",
-        "caption": (
-            "I4 foam-gap geometry audit: precision–recall / IoU strata "
-            "(IoU 0.35, recall 0.74, precision ~0.43)."
+            "Matched 5-epoch leave-one-camera-out accuracy by camera for video-only and "
+            "video-physics fusion arms, with held-out majority baselines."
         ),
     },
 ]
@@ -280,14 +259,14 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>When wave-breaking classifiers leave the camera</title>
+<title>A deployment validity envelope for shore-video wave-breaking inference</title>
 <style>{css}</style>
 </head>
 <body>
 <header class="meta">
 <p><strong>SurfHazard / VWBT Paper 1</strong> — self-contained HTML companion.
 Figures: SciencePlots-styled PNGs embedded as Base64 (self-contained HTML).
-No external CSS/CDN. Numbers: locked + innovation only. Generated 2026-08-16. No git commit.</p>
+No external CSS/CDN. Numbers: locked + innovation only. Generated 2026-12-14.</p>
 </header>
 <article>
 {body}

@@ -91,6 +91,23 @@ Locked video CRNN mean remains **54.21%**. Fusion is a modest mean lift under cl
 
 URL + adopt/reject: `outputs/innovation/chatgpt_consultation_log.md`. Agreed path executed: leak fix → 5ep × 7 → do not elevate fusion to CORE.
 
+## Matched 5-epoch video-only vs fusion ablation (added 2026-12-14) — CLEAN, supersedes schedule-confounded reading
+
+The 2026-08-16 fusion mean (58.4%) used 5 epochs against a 20-epoch locked video benchmark, so the comparison was confounded by training schedule. A matched same-epoch ablation (5 epochs, seed 42, train-fold-only standardization, both arms) was run as one clean deterministic pass (`physics_loco_compare_7cam_5ep_v2.ndjson`; note `v2_new_analysis.md`). currituck video-only reproduced bit-exactly (0.6369).
+
+| Camera | Video-only acc | Fusion acc | Fusion balanced | Fusion − video (pp) | Majority |
+|---|---:|---:|---:|---:|---:|
+| currituck | 0.637 | 0.642 | 0.669 | +0.5 | 0.452 |
+| horace | 0.583 | 0.903 | 0.667 | +32.1 | 0.916 |
+| huangcuo | 0.566 | 0.501 | 0.535 | −6.5 | 0.405 |
+| jennette | 0.365 | 0.562 | 0.473 | +19.7 | 0.504 |
+| oakisland | 0.562 | 0.595 | 0.600 | +3.3 | 0.446 |
+| tmmc | 0.361 | 0.152 | 0.571 | −20.8 | 0.987 |
+| xishawan | 0.714 | 0.668 | 0.679 | −4.6 | 0.378 |
+| **Mean** | **0.541** | **0.575** | — | **+3.40** | — |
+
+**Decision:** at matched schedule fusion gives a modest +3.40 pp mean gain that is strongly camera dependent (large gains at horace/jennette, losses at tmmc/huangcuo/xishawan). Fusion redistributes skill across cameras rather than removing domain dependence. This matched table replaces the confounded 58.4% vs 54.21% comparison in the paper (Table 4, Fig. 6, §3.5, §4, Conclusion 5). Keep I2 CORE; fusion stays a secondary, camera-dependent result.
+
 ## Forbidden (unchanged)
 
 AUROC 1.00; Horace 13.7%; CRNN mean 52.9%; WebCOOS 0.59 as locked; Bondi/Norderney geography; “324 XBeach cases”; “BHI detects rips”.

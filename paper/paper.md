@@ -1,40 +1,46 @@
-# When wave-breaking classifiers leave the camera: domain shift, physical label mismatch, and scale limits for rip-current inference
+# A deployment validity envelope for shore-video wave-breaking inference in rip-current assessment
 
-**Authors:** [TBD]
+**Authors:** Anonymous for peer review  
+**Target venues:** *Environmental Modelling & Software*; *Coastal Engineering*  
+**Manuscript type:** Original research
 
 ---
 
 ## Abstract
 
-Shore-based video provides continuous observations of nearshore wave breaking, but predictive skill for visual breaker labels does not by itself establish transferable inference of rip-current conditions. We evaluate this distinction through three forms of mismatch: camera-to-camera transfer (domain), correspondence between visual and hydraulic breaker classifications (construct), and the relation between condition-scale breaking heterogeneity and event-scale rip occurrence (scale). The analysis uses the public VWBT collection (9,000 clips from 15 cameras at six sites), a seven-camera-group leave-one-camera-out subset, NOAA CO-OPS water levels for United States cameras, and independent WebCOOS and RipVIS labels. Mean Breaking Heterogeneity Index (BHI) is **1.1401**.
+Shore-based video provides continuous observations of wave breaking at beaches where rip currents are a leading hazard. Whether a model trained on such video remains valid at a new camera, under a physical interpretation of its labels, or as a rip-current indicator is rarely tested directly. This study evaluates these three validity questions on a public collection of 9,000 labelled breaking-wave clips from 15 cameras at six sites. A convolutional-recurrent classifier is tested with a leave-one-camera-out design, an optical breaking-heterogeneity index is compared with predicted tidal water levels and with independent rip-current labels, and the visual labels are checked against the offshore Iribarren number. Classification skill does not transfer reliably across cameras: mean held-out accuracy is 54.2%, and one camera falls 63.6 percentage points below its own majority-class baseline. The optical index is higher at low than at high water levels, with a camera-day bootstrap difference of 0.240 (95% confidence interval 0.111 to 0.369), yet it ranks independent rip events no better than chance. The visual Surging class also does not correspond to the Iribarren surging regime, since no clip reaches the surging threshold. Adding physical covariates to the video model does not remove the camera dependence. These results define a validity envelope that should be checked before shore-video products are used for rip-current assessment.
 
-A ResNet-18–BiLSTM CRNN achieves a mean leave-one-camera-out accuracy of **54.21%**, with **28.04%** at Horace compared with a **91.6%** held-out Spilling-prevalence benchmark. Across **5,652** United States clips, BHI is higher in the low than the high water-level tercile (**1.180** versus **0.940**; ΔBHI **+0.240**). A camera-day cluster bootstrap using 5,000 resamples of 262 camera-days gives a 95% confidence interval of **[0.111, 0.369]** for this contrast.
-
-At Currituck, the fraction of clips assigned a positive same-date rip-catalog indicator decreases across low, middle, and high water-level terciles (**0.270 / 0.231 / 0.186**), but this date-level label is not an instantaneous rip observation. Clip-level BHI discrimination is weak (AUROC **0.471**), and independent rip discrimination remains near chance for WebCOOS (**~0.52**) and below chance for RipVIS (**~0.41**). An Iribarren-number audit identifies **zero** clips with ξ₀ ≥ 2, with a maximum ξ₀ of **1.07**.
-
-A leak-safe 5-epoch video–physics fusion run yields an unweighted seven-group mean accuracy of **~58.4%**, with substantial camera dependence (**73.5%** at Horace; **17.2%** at tmmc). Because the primary video-only benchmark used 20 epochs, the **58.4%** versus **54.21%** comparison is descriptive rather than a matched ablation. These results define a deployment-validity envelope rather than a state-of-the-art detector claim: tide-associated structure in breaking heterogeneity does not support event-scale rip inference on its own, and physics fusion does not provide a camera-invariant solution to domain shift.
+**Keywords:** shore-based video; wave breaking; rip current; cross-camera generalization; Iribarren number; validation
 
 ---
 
 ## 1. Introduction
 
-Shore-based video provides persistent observations of nearshore conditions at many recreational beaches. Breaking patterns, foam distributions, and related optical structures contain information about surf-zone processes that contribute to rip-current circulation and coastal hazard context (Pitman et al., 2016; Castelle et al., 2016). Continuous imagery can therefore complement forecast products and spatially or temporally sparse in-situ observations (Dusek and Seim, 2013; Dusek et al., 2019; Casper et al., 2024; Sun et al., 2025). The practical value of such observations, however, depends not only on whether a computer-vision model performs well on labelled imagery, but also on whether the learned relationship remains valid when the camera, physical interpretation, or prediction scale changes.
+### 1.1 Background and research problem
 
-Computer-vision methods have been developed for rip-current detection using region-, flow-, mobile-, and segmentation-based approaches (de Silva et al., 2021; Mori et al., 2022; McGill and Ellis, 2022; Zhu et al., 2022; Khan et al., 2025; Dumitriu et al., 2025; Rampal et al., 2022). Related work has classified breaker morphology from visible and infrared imagery and has increasingly examined transfer learning and human-in-the-loop correction across observational settings (Buscombe and Carini, 2019; Sáez et al., 2021, 2026; Yin et al., 2025; Robertson et al., 2026). High classification skill under controlled or within-source conditions nevertheless does not establish performance on an unseen site or camera. Cross-condition coastal-video evaluations have shown that machine-learning methods that perform well in their development setting can remain sensitive to previously unseen data (van der Grinten et al., 2025), consistent with the broader environmental-modelling problem of geographical extrapolation (Shi and Cai, 2025).
+Shore-based cameras record breaking waves, foam, and related optical structure over long periods at many beaches. These optical cues are linked to surf-zone circulation and to the environmental setting of rip currents (Pitman et al., 2016; Castelle et al., 2016). Forecast systems and in-situ sensors remain sparse in space and time, so continuous imagery is an attractive complement for hazard assessment (Dusek and Seim, 2013; Dusek et al., 2019; Casper et al., 2024; Sun et al., 2025). Practical use, however, depends on three questions that are easy to conflate. A model must remain valid when the camera changes, its visual labels must mean something under a physical definition of breaker regime, and a feature that describes breaking conditions must also say something about rip-current occurrence. Each question can fail independently of the others.
 
-For shore-video inference, this distinction gives rise to three separate validation problems. The first is domain mismatch: whether a breaker classifier trained on other cameras retains skill when an entire camera is withheld. The second is construct mismatch: whether public visual labels such as Spilling, Plunging, and Surging correspond to hydraulic breaker regimes defined from physical parameters. The third is scale mismatch: whether an optical index describing alongshore heterogeneity in breaking under different environmental conditions can also discriminate instantaneous rip occurrence. Tide-dependent changes in breaking and foam distributions are physically plausible and have been documented at individual beaches (Bruneau et al., 2009, 2014; Yin et al., 2024), but an association at the condition scale should not be assumed to imply event-scale diagnostic skill.
+### 1.2 Previous research and knowledge gap
 
-Here we evaluate these three mismatches using the VWBT breaker-video collection together with independent rip-current datasets. Camera transfer is assessed using leave-one-camera-out CRNN evaluation; condition dependence is examined using the Breaking Heterogeneity Index and water level; external event discrimination is evaluated with WebCOOS and RipVIS labels; visual breaker classes are audited against Iribarren regimes; and video–physics fusion is examined under the same camera-held-out perspective. The purpose is not to propose a state-of-the-art rip-current detector. Rather, the study tests which inferences remain supported as evaluation moves from within-domain breaker classification toward unseen cameras, physical breaker constructs, and independent rip labels, thereby defining a deployment-validity envelope for shore-video machine learning.
+Computer-vision methods have made rip-current detection from beach imagery an active field. Region-based, flow-based, mobile, and segmentation detectors report strong within-dataset performance (de Silva et al., 2021; Mori et al., 2022; McGill and Ellis, 2022; Zhu et al., 2022; Rampal et al., 2022; Dumitriu et al., 2025; Khan et al., 2025), and recent work has moved toward fixed-camera operational systems and platform-agnostic oriented detection (Ishikawa et al., 2025; Català-Gonell et al., 2026). A parallel line of work classifies breaker morphology from visible and infrared imagery, including transfer learning with human correction across sites (Buscombe and Carini, 2019; Sáez et al., 2021, 2026; Robertson et al., 2026), and a public video dataset of 9,000 labelled clips now supports this task (Yin et al., 2025). The latest models on that dataset report high accuracy under standard random splits, including lightweight architectures intended for deployment (Yin et al., 2025) and a hybrid framework that fuses video with ERA5 wave parameters (Ullah et al., 2026).
+
+High scores under random splits do not show what happens when an entire camera is withheld. Coastal video evaluations that do hold out data report clear performance drops on unseen material (van der Grinten et al., 2025), and controlled flume experiments show that classification reliability is sensitive to image quality and viewing geometry (Yun et al., 2026). Environmental modelling more broadly treats geographical extrapolation as a distinct failure mode (Shi and Cai, 2025). Two further issues receive less attention. First, construct alignment: visual classes such as Spilling, Plunging, and Surging need not match the hydraulic regimes defined through the Iribarren number (Battjes, 1974). Second, scale: tide organizes breaking and rip activity at many beaches (Bruneau et al., 2009, 2014; Yin et al., 2024), and lifeguard-perceived rip hazard is strongest at lower tidal elevations on meso-macrotidal shores (Castelle et al., 2025). An optical index that tracks tidal stage may still fail as an event-scale rip detector, because published detectors answer a different question when labels, fields of view, and decision scales differ from cropped breaker clips. What is missing is a single evaluation that separates camera transfer, physical-label equivalence, and condition-to-event scale transfer on one labelled collection, with baselines that make raw accuracy interpretable.
+
+### 1.3 Objectives and contributions
+
+This study evaluates shore-video wave-breaking inference under three validity tests on the VWBT collection. Domain validity asks whether a convolutional-recurrent breaker classifier retains skill when one camera group is held out entirely. Construct validity asks whether the visual classes align with offshore Iribarren regimes built from ERA5 wave parameters and inverted foreshore slopes. Scale validity asks whether an optical breaking-heterogeneity index, tested against predicted water levels with dependence-aware inference, also ranks independent rip labels. Video-physics fusion is examined under the same camera-held-out design, with a matched training schedule, to test whether added covariates remove domain dependence. The analysis examines camera-level accuracy relative to chance and majority baselines, the tidal structure of the optical index, external ranking on WebCOOS and RipVIS labels, and the per-camera effect of fusion.
+
+The contribution is a deployment validity envelope rather than a new detector. The paper separates the three tests, reports majority-class baselines beside raw accuracy for every held-out camera, uses train-fold-only preprocessing to avoid leakage, and states the boundaries within which optical scores should and should not be read as hazard information. Section 2 describes the data and methods, Section 3 reports the results, Section 4 discusses interpretation and limits, and Section 5 concludes.
 
 ---
 
-## 2. Data and evaluation design
+## 2. Methods
 
-### 2.1 VWBT and the 7-camera analysis subset
+### 2.1 Data and camera groups
 
-VWBT provides 9,000 thirty-second clips (Set_B: 60 frames at 224×224) with visual Spilling / Plunging / Surging labels, balanced 3,000 / 3,000 / 3,000 by construction, from **15 cameras at six sites** (Yin et al., 2025). Bundled ERA5 Hs and Tp match every clip. Figshare packs A–F map to Outer Banks and Oak Island (North Carolina), Horace Caldwell Pier (Texas), Point Reyes (California), Huangcuo (Xiamen), and Xisha Bay (Quanzhou); they are not Bondi / Manly / Waikiki / Huntington / Norderney geographies.
+VWBT provides 9,000 thirty-second clips with visual Spilling, Plunging, and Surging labels balanced at 3,000 clips each (Yin et al., 2025). Each clip is represented as 60 frames at 224 by 224 pixels. Bundled ERA5 significant wave height and peak period accompany every clip. The six packs correspond to Outer Banks and Oak Island in North Carolina, Horace Caldwell Pier in Texas, Point Reyes in California, Huangcuo in Xiamen, and Xisha Bay in Quanzhou. Physical cameras that share a site label form seven held-out groups (Table 1). Image quality filters mark blur and exposure; of 9,000 clips, 8,205 (91.2%) pass those filters.
 
-**Table 1.** Camera groups used in this study (n = clips).
+**Table 1.** Camera groups used in leave-one-camera-out analyses.
 
 | Pack | Place | Camera group(s) | n |
 |------|-------|-----------------|--:|
@@ -44,169 +50,176 @@ VWBT provides 9,000 thirty-second clips (Set_B: 60 frames at 224×224) with visu
 | D | Point Reyes, CA, USA | tmmc | 466 |
 | E | Huangcuo, Xiamen, China | huangcuo | 694 |
 | F | Xisha Bay, Quanzhou, China | xishawan | 2,641 |
-| **Total** | | **15 cameras → 7 LOCO groups** | **9,000** |
+| **Total** | | **15 cameras into 7 groups** | **9,000** |
 
-Leave-one-camera-out experiments collapse multiple physical cameras that share a site label into seven held-out **groups** (Table 1). Methods wording is intentional: VWBT’s published corpus is 15 cameras / 6 sites; our LOCO panel is a **7-group analysis subset**. Image QA flags blur and exposure; 8,205 / 9,000 clips (91.2%) pass.
+WebCOOS and WebCAT shore-camera products supply a same-date rip catalog indicator for 1,289 Currituck clips, with 295 positives under a fixed protocol (Dusek et al., 2019). RipVIS supplies mixed-platform instance masks for video-level evaluation (Dumitriu et al., 2025). These sources differ in field of view and platform from the cropped VWBT clips, which is precisely why they serve as external tests rather than training targets.
 
-### 2.2 Independent rip sets
+### 2.2 Validation hierarchy
 
-WebCOOS / WebCAT provides operational shore cameras and, at Currituck, detection products used to build same-date rip presence on 1,289 VWBT Currituck clips (**295** positives; fixed protocol) (Dusek et al., 2019). RipVIS supplies mixed-platform instance masks; the primary video-level evaluation uses the public corpus under the study’s indexing (Dumitriu et al., 2025). These sources are not interchangeable with cropped VWBT breaker clips (cropped clip ≠ full FOV ≠ drone nadir).
+Four evaluation levels are distinguished. Level L1 is within-source random-split classification and is reported only as context. Level L2 is camera-held-out visual classification. Level L3 is physics-only and video-physics leave-one-camera-out modelling with train-fold standardization. Level L4 is external rip discrimination on independent labels. For each held-out camera, chance accuracy is one third and the majority-class share of the held-out labels is reported as a diagnostic prior. Extreme priors such as 91.6% Spilling at Horace and 98.7% Surging at tmmc make raw accuracy incomplete without that prior and, where reported, balanced accuracy.
 
-### 2.3 Validation hierarchy and majority baselines
+### 2.3 Breaking Heterogeneity Index and water level
 
-We distinguish four levels: (L1) within-source / random-split classification (reported only as context; not the claim); (L2) camera-held-out visual CRNN LOCO; (L3) physics-only and video+physics LOCO with train-fold standardization; (L4) external rip falsification on independent labels. For every LOCO camera we report **chance (33%)** and an **oracle held-out prevalence** benchmark (majority class of the held-out labels themselves — a diagnostic prior, not a deployable baseline known before seeing target labels). Absolute accuracy without that benchmark is not interpreted as success when class priors are extreme (e.g., Horace Spilling **91.6%**; tmmc Surging **98.7%**). Balanced accuracy is reported alongside raw accuracy for fusion cameras with skewed priors.
+Foam is segmented with adaptive HSV thresholds that retain high value and low saturation. The primary Breaking Heterogeneity Index (BHI) is
 
-### 2.4 Breaking Heterogeneity Index and tides
-
-Foam is segmented with adaptive HSV (value above the 88th percentile and low saturation). Primary BHI is
-
-\[
+\begin{equation}
 \mathrm{BHI} = CV_y(\bar{P}_b) + \lambda_1 G_{\mathrm{gap}} + \lambda_2 O_{\mathrm{offshore}} + \lambda_3 D_{\mathrm{type}},
-\]
+\label{eq:bhi}
+\end{equation}
 
-with λ₁ = 0.3, λ₂ = 0.25, λ₃ = 0.2. In the primary 9,000-clip table, *D*_type = 0 for every row (entropy was zeroed when a single VWBT class label was present). Mean BHI **1.1401** (s.d. 0.721) is therefore *CV*_y + 0.3 *G*_gap + 0.25 *O*_offshore. A revised foam-pattern entropy on a sample (mean ΔBHI ≈ +0.10 on n = 210) does not replace this primary table and is deferred to follow-on work.
+with $\lambda_1 = 0.3$, $\lambda_2 = 0.25$, and $\lambda_3 = 0.2$. Here $CV_y(\bar{P}_b)$ is the alongshore coefficient of variation of mean breaking probability, $G_{\mathrm{gap}}$ measures foam-gap structure, $O_{\mathrm{offshore}}$ measures offshore foam extent, and $D_{\mathrm{type}}$ is a foam-pattern diversity term. In the primary 9,000-clip table, $D_{\mathrm{type}} = 0$ for every row because entropy was zeroed when a single VWBT class label was present. The reported mean BHI of 1.1401 (standard deviation 0.721) therefore equals $CV_y + 0.3 G_{\mathrm{gap}} + 0.25 O_{\mathrm{offshore}}$. A revised foam-pattern entropy estimated on a 210-clip sample raises BHI by about 0.10 on average and is not used to replace the primary table.
 
-United States clips are joined to station-specific NOAA CO-OPS **predicted** water levels (MLLW, hourly, GMT; Duck 8651370, Oregon Inlet 8652587, Southport 8659084, Port Aransas 8775237, Point Reyes 9415020). **n = 5,652** US clips enter I2; China cameras (**3,335** clips) have no CO-OPS station and are excluded from tide analyses (5,652 + 3,335 = 8,987; **13** US clips lack a successful tide join). Tides are predictions, not verified water-level observations. The Currituck **same-date** variable is a UTC-date-level catalog indicator copied to all Currituck clips on dates with ≥1 WebCOOS rip detection; it is used only as a coarse condition-scale concordance check, **not** as instantaneous rip presence. To account for dependence among clips, inference for the tide-conditioned BHI contrast used camera-day cluster resampling and a linear mixed-effects model with camera-specific random intercepts. Clip-level Mann–Whitney and permutation tests were retained only as sensitivity analyses.
+United States clips are joined to station-specific NOAA CO-OPS predicted water levels relative to mean lower low water at hourly resolution. Stations are Duck, Oregon Inlet, Southport, Port Aransas, and Point Reyes. The tide analysis uses 5,652 United States clips; the 3,335 China clips have no CO-OPS station and are excluded, and 13 United States clips lack a successful tide join. Predictions are used in place of verified water-level observations. The Currituck same-date variable copies a date-level catalog indicator to all Currituck clips on dates with at least one WebCOOS rip detection; it supports a coarse condition-scale check and is not treated as instantaneous rip presence. Dependence among clips is handled by camera-day cluster resampling and by a linear mixed-effects model with camera-specific random intercepts; clip-level tests are retained only as sensitivity analyses.
 
-### 2.5 Iribarren audit
+### 2.4 Iribarren construct check
 
-Offshore Iribarren number ξ₀ = tanβ / √(*H*₀/*L*₀) uses ERA5 Hs as *H*₀. Per-camera foreshore slope tanβ\* is inverted on a grid (0.01–0.20) by maximizing 3-class Cohen’s κ against VWBT labels. We treat the exercise as a **construct audit**, not as a skill claim for ξ₀ as a classifier.
+The offshore Iribarren number is
 
-### 2.6 Fusion arms
+\begin{equation}
+\xi_0 = \frac{\tan\beta}{\sqrt{H_0/L_0}},
+\label{eq:iribarren}
+\end{equation}
 
-Physics covariates include Hs, Tp, η, tide phase, camera-specific ξ₀, and obliquity. Arms: (i) primary video CRNN (ResNet-18 + BiLSTM, 20 epochs); (ii) multinomial logistic physics-only LOCO on US clips; (iii) video+physics fusion with a physics MLP head, **train-fold-only** standardize and median impute, 5 epochs, seed 42, all seven cameras. An earlier Horace-only fusion run that used **global** physics z-scores (held-out leakage) is retained only as an exploratory sensitivity (**86.8%**) and is excluded from primary tables.
+where ERA5 significant wave height supplies $H_0$ and $L_0$ is the deep-water wavelength implied by the peak period. Per-camera foreshore slope $\tan\beta^*$ is inverted on a grid from 0.01 to 0.20 by maximizing three-class Cohen's kappa against the VWBT labels. This is a construct check on label meaning, not a claim that $\xi_0$ is a good classifier.
 
-Figure 1 summarizes the three-mismatch framework and the overall evaluation workflow. Supplementary Methods Figures M1–M2 show the ERA5 Hs–Tp phase space and the foam-mask and alongshore-profile construction underlying *CV*_y and *G*_gap.
+### 2.5 Classification and fusion arms
+
+The primary video model is a ResNet-18 encoder with a bidirectional long short-term memory head trained for 20 epochs under leave-one-camera-out. Physics covariates are significant wave height, peak period, water level, tidal phase, camera-specific $\xi_0$, and wave obliquity. Physics-only multinomial logistic regression is fit on United States clips under the same held-out design. Video-physics fusion appends a multilayer-perceptron head to the recurrent features, standardizes and median-imputes covariates on the training fold only, and runs for 5 epochs with a fixed random seed on all seven cameras. To separate the effect of fusion from the effect of training length, a matched video-only arm is run at the same 5-epoch schedule under identical preprocessing and seed. An earlier Horace-only fusion run that applied global physics standardization is kept only as an exploratory sensitivity because it leaks held-out information. Fig. 1 summarizes the three validity tests and the evaluation workflow.
 
 ---
 
 ## 3. Results
 
-### 3.1 Overview: BHI varies across cameras
+### 3.1 Camera-held-out domain dependence
 
-Camera-group mean BHI (n in parentheses): huangcuo 1.74 (694), currituck 1.36 (1,289), oakisland 1.17 (2,558), xishawan 1.17 (2,641), horace 0.88 (642), tmmc 0.57 (466), jennette 0.55 (710). Breaker-type counts are balanced by construction; BHI is not a type classifier. Subsequent subsections test transfer, tidal organization, external rip ranking, construct equivalence, and physics fusion.
+Camera-group mean BHI values range from 0.55 at jennette to 1.74 at huangcuo, with currituck at 1.36 and oakisland and xishawan near 1.17. Breaker-type counts are balanced by construction, so BHI is not used as a type classifier; the camera groups instead provide the panel for the transfer test below.
 
-### 3.2 I1 — Camera-held-out domain dependence
+**Table 2.** Leave-one-camera-out CRNN accuracy against the held-out majority baseline (20-epoch protocol).
 
-**Table 2.** Leave-one-camera-out CRNN performance under the 20-epoch protocol compared with the held-out majority-class diagnostic baseline.
+| Held out | n | LOCO accuracy | Majority type (share) | Difference versus majority |
+|----------|--:|--------------:|------------------------|---------------------------:|
+| tmmc | 466 | 76.82% | Surging (98.7%) | −21.9 pp |
+| currituck | 1,289 | 61.52% | Spilling (45.2%) | +16.4 pp |
+| huangcuo | 694 | 55.04% | Plunging (40.5%) | +14.6 pp |
+| xishawan | 2,641 | 54.68% | Surging (37.8%) | +16.9 pp |
+| oakisland | 2,558 | 54.61% | Plunging (44.6%) | +10.0 pp |
+| jennette | 710 | 48.73% | Spilling (50.4%) | −1.7 pp |
+| horace | 642 | 28.04% | Spilling (91.6%) | −63.6 pp |
+| **Mean** | - | **54.21%** | - | - |
 
-| Held out | n | LOCO acc. | Majority type (share) | Majority baseline | Δ vs majority |
-|----------|--:|----------:|------------------------|------------------:|--------------:|
-| tmmc | 466 | 76.82% | Surging (98.7%) | 98.7% | −21.9 pp |
-| currituck | 1,289 | 61.52% | Spilling (45.2%) | 45.2% | +16.4 pp |
-| huangcuo | 694 | 55.04% | Plunging (40.5%) | 40.5% | +14.6 pp |
-| xishawan | 2,641 | 54.68% | Surging (37.8%) | 37.8% | +16.9 pp |
-| oakisland | 2,558 | 54.61% | Plunging (44.6%) | 44.6% | +10.0 pp |
-| jennette | 710 | 48.73% | Spilling (50.4%) | 50.4% | −1.7 pp |
-| horace | 642 | **28.04%** | Spilling (91.6%) | 91.6% | **−63.6 pp** |
-| **Mean** | — | **54.21%** | — | — | — |
+Table 2 shows that camera-held-out performance is strongly heterogeneous. Horace retains a 99.2% quality-flag pass rate yet reaches only 28.04% accuracy, 63.6 percentage points below a majority classifier and below the one-third chance level. Accuracy at tmmc reaches 76.82% and still lies 21.9 percentage points below its Surging prior, so a number that looks strong against chance is weak against the class composition of the camera. Across the seven groups, camera-mean brightness, value, and sky fraction track held-out accuracy more closely than the quality pass rate; this association is descriptive with seven groups. Fig. 2 shows camera-specific accuracy relative to the majority baseline together with view covariates.
 
-Horace is 99.2% QA-OK yet **28.04%** accurate — 63.6 pp below a majority classifier and below 33% chance. tmmc’s **76.82%** exceeds chance but remains 21.9 pp below its Surging prior; it is not a success under the majority baseline. Camera-mean brightness, value, and sky fraction track LOCO better than QA pass rate across n = 7 groups (descriptive only; Horace vs rest sky-fraction AUROC 0.87). Figure 2 shows camera-specific LOCO performance relative to the majority-class baseline together with the corresponding view covariates.
+### 3.2 Tide-conditioned breaking heterogeneity
 
-### 3.3 I2a — Tide-conditioned BHI
+On United States clips with predicted water levels ($n=5{,}652$), station-specific water-level terciles give mean BHI of 1.180 in the low tercile, 1.041 in the middle, and 0.940 in the high tercile. The low-minus-high contrast is +0.240 ($n_{\mathrm{low}}=1{,}888$, $n_{\mathrm{high}}=1{,}869$). Because clips from the same camera-day are dependent, camera-day is the primary resampling unit: cluster bootstrap of the contrast over 262 camera-days with 5,000 resamples gives a mean difference of 0.240 with 95% confidence interval [0.111, 0.369]. A mixed-effects model with camera random intercepts recovers a consistent low-versus-high fixed effect of +0.229. Day-aggregated correlation between mean BHI and mean water level across 351 camera-days is weak ($\rho=-0.042$, $p=0.43$), so the supported claim is a tercile contrast rather than a continuous day-scale trend. Phase bins keep the same sign, with mean BHI 1.286 at low water and 0.938 at high water. Per-camera low-minus-high differences are positive at most United States cameras, largest at oakisland_east (+0.452) and smallest at currituck_hampton_inn (+0.038).
 
-On US clips with CO-OPS predictions (**n = 5,652**), station-specific water-level terciles yield mean BHI **1.180** (low) / **1.041** (mid) / **0.940** (high). Low−high = **+0.240** (*n*_low = 1,888, *n*_high = 1,869). Because clips recur within cameras and days, we treat camera-day as the primary resampling unit: cluster bootstrap of the low−high Δ over **262** camera-days (*n*_boot = 5,000) gives mean Δ **0.240** with 95% CI **[0.111, 0.369]** (bootstrap excludes 0). MixedLM with camera random intercepts recovers a low-versus-high fixed effect of **+0.229** (*p* ≪ 10⁻³⁰) as a corroborating sensitivity; Group Var collapsed near zero under this specification, so the camera-day bootstrap remains the preferred uncertainty statement. A separate day-aggregated Spearman of mean BHI versus mean η (*n* = 351 camera-days) is weak and non-significant (ρ = **−0.042**, *p* = 0.43), underscoring that the claim is a **tercile contrast**, not a continuous monotonic association at the day scale. Naïve clip-level permutation (*p* = 0.0005, *n*_perm = 2,000) and Mann–Whitney remain archived sensitivities only. Phase bins show the same sign (low water **1.286** vs high water **0.938**). Per-camera low−high ΔBHI is positive at most US cameras (largest at oakisland_east **+0.452**; smallest at currituck_hampton_inn **+0.038**).
+On Currituck, the fraction of clips carrying a positive same-date rip-catalog label is 0.270, 0.231, and 0.186 in the low, middle, and high terciles. This is date-level concordance, consistent with independent evidence that rip hazard is strongest at lower tidal elevations (Castelle et al., 2025). Fig. 3 summarizes BHI and the date-level fraction against tide.
 
-On Currituck, the fraction of clips carrying a positive same-date rip-catalog label (fixed protocol **295 / 1,289**) is **0.270 / 0.231 / 0.186** in low / mid / high terciles — a date-level concordance pattern, not instantaneous prevalence. Figure 3 summarizes BHI and that date-level fraction against tide.
+### 3.3 Scale mismatch for rip ranking
 
-### 3.4 I2b — Scale-mismatch falsification
+The tidal organization does not translate into event-scale discrimination (Table 3). Clip-level BHI AUROC on Currituck same-date labels is 0.471 and rises only to 0.552 inside the low-tide tercile. External protocols stay near chance: WebCOOS BHI with significant wave height and peak period reaches AUROC 0.52, BHI alone 0.43, and RipVIS video-level BHI 0.41. Matching within 30 minutes is not monotonic across tide bins.
 
-Clip-level BHI AUROC on Currituck same-date labels is **0.471** (0.552 inside the low-tide tercile). Independent external protocols remain near chance: WebCOOS BHI+Hs+Tp AUROC **0.52** (BHI alone 0.43); RipVIS mixed-platform video-level BHI AUROC **0.41** (do not replace with supplementary FOV-still or *G*_gap figures). ±30 min matching is not monotonic (mid prevalence 0.172 > low 0.088). The operational detection catalog versus Duck background hours is slightly ebb-heavy (0.279 vs 0.242), not low-water-heavy, and is **not** the primary claim.
-
-**Table 3.** External / clip-scale rip discrimination (primary protocols + I2 clip AUROC).
+**Table 3.** External and clip-scale rip discrimination under primary protocols.
 
 | Protocol | Metric | Value | Role |
 |----------|--------|------:|------|
-| Currituck same-date, BHI | AUROC | **0.471** | I2 scale mismatch |
-| WebCOOS Currituck, BHI+Hs+Tp | AUROC | **0.52** | External L4 |
-| RipVIS video-level BHI | AUROC | **0.41** | External L4 |
-| RipVIS foam-gap vs mask (supp.) | IoU / prec / rec | 0.35 / 0.43 / 0.74 | Geometry audit |
+| Currituck same-date, BHI | AUROC | 0.471 | Scale mismatch |
+| WebCOOS Currituck, BHI with Hs and Tp | AUROC | 0.52 | External L4 |
+| RipVIS video-level BHI | AUROC | 0.41 | External L4 |
+| RipVIS foam-gap versus mask | IoU / precision / recall | 0.35 / 0.43 / 0.74 | Geometry check |
 
-Interpretation in Results language: BHI and the date-level Currituck catalog indicator share a tidal-tercile pattern, but BHI does not rank which clip is the rip. Figure 4 shows the RipVIS spatial gap-versus-mask audit (mean IoU **0.35**; precision-at-gap **~0.43**; recall-at-gap **0.74**). Precision is flat (~0.42–0.44) across thresholds 0.05–0.30 while recall rises 0.37 → 0.93: over-call is structural (Supplementary Figure S1).
+The geometry check explains part of the failure (Fig. 4). Mean intersection over union between the foam-gap map and RipVIS instance masks is 0.35, precision at gap is 0.43, and recall at gap is 0.74. Precision stays flat near 0.42–0.44 across thresholds from 0.05 to 0.30 while recall rises from 0.37 to 0.93: the gap feature covers rip channels but also much of the surrounding surf, so over-calling is structural rather than a threshold choice.
 
-### 3.5 I3 — Construct mismatch (Iribarren audit)
+### 3.4 Construct mismatch with the Iribarren number
 
-Camera-inverted tanβ\* lies in **0.055–0.080**. Pooled 3-class accuracy is **0.498** (κ = 0.246). **No clip** is assigned Iribarren Surging: max ξ₀ = **1.07**, and **zero** clips reach ξ₀ ≥ 2. Point Reyes is 460/466 VWBT-Surging regardless. Wave steepness versus ordinal type remains physically signed (Spearman ρ = −0.32). Visual VWBT Surging and Battjes surging are therefore not interchangeable labels (Figure 5).
+Camera-inverted foreshore slopes lie between 0.055 and 0.080. Pooled three-class accuracy of Equation (2) regimes against VWBT labels is 0.498 with Cohen's kappa 0.246. No clip is assigned Iribarren Surging: the maximum $\xi_0$ is 1.07, and no clip reaches $\xi_0 \ge 2$. Point Reyes remains 460 of 466 VWBT-Surging regardless. Wave steepness versus ordinal type keeps a physically signed correlation of $-0.32$, with steeper waves associated with Spilling labels. Visual VWBT Surging and Battjes surging are therefore different constructs (Fig. 5), and agreement with a visual label does not validate the matching hydraulic regime.
 
-### 3.6 Fusion — Camera-dependent, not uniform
+### 3.5 Camera-dependent physics fusion
 
-Physics-only multinomial logistic LOCO on US covariates (*n* = 5,652) reaches mean accuracy **55.6%**, comparable to primary video **54.21%**. Horace tabular accuracy is **77.3%** versus video **28.04%** (still below the 91.6% Spilling majority). tmmc remains video-led (0.768 vs 0.418). Waves-only LOCO is near chance (0.343).
+Physics-only leave-one-camera-out modelling on United States covariates ($n=5{,}652$) reaches mean accuracy 55.6%, close to the primary video mean of 54.21%. Horace tabular accuracy is 77.3% against video 28.04% and still below the 91.6% Spilling majority; at tmmc, video leads (0.768 versus 0.418). Waves-only accuracy is near chance (0.343).
 
-Leak-safe video+physics fusion (7 cameras × 5 epochs, seed 42; train-fold standardize/impute) yields mean accuracy **~58.4%** (Table 4; Figure 6). Horace fusion is **73.5%** (balanced accuracy 0.51; **−18.1 pp** vs majority). tmmc collapses to **17.2%** (**−81.5 pp** vs majority; balanced 0.58). Fusion does **not** replace the primary video-only leave-one-camera-out means. An exploratory Horace fusion run that reached **86.8%** under global z-score leakage is appendix-only.
+The matched comparison holds the training schedule fixed at 5 epochs for both arms (Table 4; Fig. 6). Under this protocol the video-only mean is 54.1% and the fusion mean is 57.5%, a difference of +3.4 percentage points across the seven cameras. The gain is not uniform. Fusion raises accuracy sharply at Horace (58.3% to 90.3%, though still 1.3 percentage points below the 91.6% Spilling majority) and at jennette (36.5% to 56.2%), but lowers it at huangcuo (56.6% to 50.1%), tmmc (36.1% to 15.2%), and xishawan (71.4% to 66.8%). At tmmc the fusion head reallocates predictions away from the near-pure Surging prior, which is why balanced accuracy (0.57) sits far above raw accuracy and the two must be read together. Fusion therefore shifts skill between cameras rather than removing domain dependence. An exploratory Horace fusion accuracy of 86.8% under global standardization is not used, because that preprocessing leaks held-out information.
 
-**Table 4.** Leak-safe fusion LOCO (5 epochs, seed 42).
+**Table 4.** Matched 5-epoch leave-one-camera-out results for video-only and video-physics fusion arms.
 
-| Camera | Fusion acc. | Balanced | Majority | Δ vs maj. (pp) | n |
-|--------|------------:|---------:|---------:|---------------:|--:|
-| currituck | 0.642 | 0.669 | 0.452 | +19.1 | 1,289 |
-| horace | **0.735** | 0.510 | 0.916 | **−18.1** | 642 |
-| huangcuo | 0.667 | 0.675 | 0.405 | +26.2 | 694 |
-| jennette | 0.592 | 0.492 | 0.504 | +8.7 | 710 |
-| oakisland | 0.580 | 0.595 | 0.446 | +13.4 | 2,558 |
-| tmmc | **0.172** | 0.580 | 0.987 | **−81.5** | 466 |
-| xishawan | 0.699 | 0.701 | 0.378 | +32.1 | 2,641 |
-| **Mean** | **0.584** | — | — | — | — |
-
-Under the leak-safe 5-epoch protocol, video–physics fusion attained an unweighted seven-group mean of **~58.4%**, but performance was strongly domain dependent (Horace **73.5%**, balanced accuracy **0.51**, still **−18.1 pp** vs its **91.6%** held-out Spilling prevalence; tmmc **17.2%**, balanced **0.58**, **−81.5 pp** vs majority). Because the video-only and video–physics models were evaluated under different training schedules, their aggregate performance is compared descriptively rather than interpreted as a controlled estimate of fusion benefit. A matched same-epoch video-only versus fusion comparison across all seven camera groups is not reported here. Added physical variables therefore cannot be read as a camera-invariant remedy for visual domain shift.
+| Camera | Video-only acc | Fusion acc | Fusion balanced | Majority | n |
+|--------|---------------:|-----------:|----------------:|---------:|--:|
+| currituck | 0.637 | 0.642 | 0.669 | 0.452 | 1,289 |
+| horace | 0.583 | 0.903 | 0.667 | 0.916 | 642 |
+| huangcuo | 0.566 | 0.501 | 0.535 | 0.405 | 694 |
+| jennette | 0.365 | 0.562 | 0.473 | 0.504 | 710 |
+| oakisland | 0.562 | 0.595 | 0.600 | 0.446 | 2,558 |
+| tmmc | 0.361 | 0.152 | 0.571 | 0.987 | 466 |
+| xishawan | 0.714 | 0.668 | 0.679 | 0.378 | 2,641 |
+| **Mean** | **0.541** | **0.575** | - | - | - |
 
 ---
 
 ## 4. Discussion
 
-### 4.1 Three mismatches define the validity envelope
+The three validity tests give a consistent picture. Camera-held-out classification is strongly heterogeneous, and comparison with held-out majority baselines changes the reading of both high and low raw accuracies: 76.8% at tmmc is below the camera's own prior, while 55% at a balanced camera is genuinely above it. The descriptive association of held-out accuracy with view covariates such as brightness and sky fraction, rather than with image-quality pass rates, points to viewing geometry and scene composition as the limiting factors for zero-shot transfer. This reading agrees with controlled flume evidence that classification reliability depends on viewing geometry (Yun et al., 2026) and with transfer-learning practice that succeeds only by adding labels from the target camera (Sáez et al., 2026). The present design asks the stricter question in which the held-out camera contributes no training examples at all.
 
-The results are most consistently interpreted through three distinct validation mismatches. **Domain mismatch** concerns transfer across cameras. Camera-held-out performance is strongly heterogeneous, and comparison with held-out majority-class baselines changes the interpretation of apparently high or low raw accuracies. This result does not establish a unique cause of transfer failure: image appearance, field of view, and class-prior differences may all contribute. The relevant comparison with prior transfer-learning studies is therefore one of evaluation setting. Target-domain adaptation can exploit information from the deployment domain (Sáez et al., 2026), whereas the present LOCO analysis asks whether transfer is retained when the held-out camera contributes no training examples.
+The construct check shows that visual breaker categories and hydraulic regimes should not be treated as one taxonomy. The VWBT Surging label is assigned freely at cameras where no clip reaches even the lower surging threshold of the offshore Iribarren number, and the steepest waves map to Spilling labels. This does not make the visual labels wrong; it makes them a different measurement. Any downstream use that reads a visual Surging prediction as a surf-similarity regime, or uses breaker type as a proxy for dissipation regime, inherits this mismatch. The physically signed steepness correlation indicates that the visual classes retain some ordinal wave information, so the labels are informative without being equivalent to Equation (2) regimes.
 
-**Construct mismatch** concerns whether visually assigned breaker categories and hydraulic breaker regimes represent the same variable. The Iribarren audit shows that they should not be treated as interchangeable taxonomies (Battjes, 1974). This does not imply that the visual VWBT labels are erroneous; rather, visual morphology and ξ₀-based hydraulic classification encode different constructs. Consequently, agreement with a visual breaker label cannot by itself be interpreted as validation of the corresponding hydraulic regime.
+Scale provides the clearest boundary for process inference. The optical heterogeneity index is higher at low water levels, the contrast survives camera-day resampling, and the Currituck catalog shows the same tercile ordering at date level, in line with lifeguard-perceived hazard that peaks at lower tidal elevations (Castelle et al., 2025) and with earlier video evidence of tidal organization of breaking (Yin et al., 2024). Yet the same index does not rank which clip or video contains a rip, on any of the three independent protocols. The geometry check shows why: the foam-gap feature covers rip channels with high recall but low precision, so it describes where rips can occur rather than where one is occurring. Condition-scale organization and event-scale discrimination are different claims, and the evidence here supports only the first.
 
-**Scale mismatch** provides the clearest boundary on process inference. Previous studies document that tidal state and environmental forcing can organize breaking or rip-current conditions (Yin et al., 2024; Sun et al., 2025; Bruneau et al., 2009, 2014); they do not validate BHI as an event detector. In the present analysis, BHI exhibits a low-versus-high water-level contrast after dependence-aware inference, but this condition-scale organization does not translate into reliable clip- or video-scale rip ranking. The Currituck same-date indicator provides only date-level concordance, while the event-oriented tests remain non-successful: clip-level AUROC is **0.471**, WebCOOS AUROC is **~0.52**, and RipVIS AUROC is **~0.41**. Near-chance values in that range indicate absence of usable ranking skill, not weak but still operational detection.
+Fusion with physical covariates does not change this conclusion. The matched-schedule comparison shows a modest mean gain of +3.4 percentage points (54.1% video to 57.5% fusion at 5 epochs), but the sign and size of the effect swing with the camera: fusion lifts Horace and jennette sharply while degrading huangcuo, tmmc, and xishawan, including the collapse at tmmc where the model abandons the near-pure Surging prior. The mean gain therefore reflects error redistribution across cameras, not a uniform improvement, and physics-only accuracy still sits close to the video mean. Fusion on the same task under standard random splits can look far more favourable (Ullah et al., 2026); the camera-held-out panel is what exposes the dependence. Reporting the full seven-camera panel, balanced accuracy, and majority deltas is therefore necessary: selecting Horace alone, or the leaky pilot, would misstate the envelope.
 
-Taken together, these results define a validity envelope rather than a detector claim. A visual feature may contain environmentally organized information while failing at camera transfer, physical-label equivalence, or event-scale discrimination. The reusable contribution is therefore the separation of these validation questions and the requirement that each be tested at the scale and domain of the intended inference, in the spirit of cross-site evaluation in coastal video–ML and environmental modelling (van der Grinten et al., 2025; Shi and Cai, 2025).
+Taken together, the results define a validity envelope for shore-video machine learning in this application. A visual feature may carry environmentally organized information and still fail camera transfer, physical-label equivalence, or event-scale discrimination. The practical implications follow directly. Evaluations of coastal video models should publish chance and majority baselines for every held-out camera, separate domain, construct, and scale tests, standardize covariates on the training fold only, and keep external protocols frozen when supplementary geometry checks look more optimistic. Agencies can monitor optical heterogeneity at low cost as a condition indicator, but should not replace lifeguard or forecast products with such an index until same-camera, full-field, velocity-referenced tests clear a pre-registered skill bar.
 
-### 4.2 Fusion as conditional complementary information
+Several limitations bound these conclusions. Optical foam is not water velocity, and the cropped clips remove the alongshore context that defines many rip cells. The tide analysis uses predicted water levels at United States stations only; China cameras are excluded. Same-date Currituck labels are date-level indicators, not instantaneous presence. The reported BHI is a three-component optical quantity because the diversity term is zeroed when a single class label is present. Leave-one-camera-out uses seven groups rather than fifteen individual sensors, and several held-out groups have strongly skewed breaker-type prevalence. The fusion and matched video-only arms use a 5-epoch schedule, so longer training could shift both arms. VWBT crops, WebCOOS products, and RipVIS imagery differ in field of view, which is part of what the external tests measure. China tidal products and long WebCOOS video archives are not covered here.
 
-Physics-only LOCO matching video mean accuracy, and Horace’s partial tabular rescue, are consistent with view geometry and class prior mattering for zero-shot transfer — but the present arms do not identify a unique causal failure hierarchy. Fusion then supplies a descriptive mean under leak-safe LOCO while redistributing errors (tmmc collapse). Reporting the full seven-camera panel, balanced accuracy, and oracle held-out prevalence deltas is required; cherry-picking Horace, or the leaky **86.8%** pilot, would mis-state the envelope. In particular, the **~58.4%** versus **54.21%** means arise from 5- and 20-epoch schedules and must not be read as a controlled estimate of fusion benefit.
-
-### 4.3 Implications for coastal-video ML evaluation
-
-For *Environmental Modelling & Software*-style contributions, the reusable product is an evaluation checklist: (i) publish chance and majority baselines for every held-out site/camera; (ii) separate domain, construct, and scale tests; (iii) standardize covariates on the train fold only; (iv) keep independent AUROC protocols frozen when supplementary FOV or geometry audits look more optimistic; (v) treat ML failure on unseen cameras as a primary result when that is the operational question (van der Grinten et al., 2025; Shi and Cai, 2025). Agencies can monitor heterogeneity cheaply; they should not replace lifeguard or forecast products with BHI until same-camera, full-FOV, velocity-referenced tests clear a pre-registered skill bar.
-
-### 4.4 Limitations
-
-- Optical foam is not water velocity; cropped VWBT clips remove alongshore context that defines many rip cells. The results evaluate an optical heterogeneity proxy, not a direct measurement of rip circulation.
-- I2 uses United States NOAA **predicted** water levels only; China cameras are excluded. Clip-level tests overstate independence; camera-day cluster bootstrap is preferred, with MixedLM as corroborating sensitivity. Day-aggregated continuous Spearman is non-significant — the claim is a tercile contrast, not a monotonic water-level law.
-- Same-date Currituck labels are date-level catalog indicators, not instantaneous rip presence.
-- Operational BHI sets *D*_type = 0 when a single VWBT class label is present; the reported index is therefore a three-component optical quantity, and a full entropy-component recompute is deferred.
-- LOCO uses seven camera **groups**, not fifteen individually held-out sensors, and should not be read as unrestricted geographical generalization.
-- Several held-out groups have strongly skewed breaker-type prevalence; raw accuracy alone is insufficient without held-out majority prevalence and, where reported, balanced accuracy.
-- Fusion used 5 epochs versus the primary video-only 20-epoch schedule; a matched same-epoch ablation is not reported here.
-- VWBT crops, operational shore-camera products, and RipVIS imagery differ in FOV and observational context; external tests expose that mismatch but do not uniquely attribute weak AUROC to representation versus domain versus labels.
-- XBeach four-case extracts illustrate process-scale mismatch but are not a calibrated ensemble; a large multi-case sweep was not executed.
-- WebCOOS video-archive time series and China tides (e.g., FES2014) are deferred to follow-on work.
+---
 
 ## 5. Conclusions
 
-This study evaluates shore-video inference through three separate validity questions: transfer across cameras, equivalence between visual and hydraulic breaker constructs, and transfer from condition-scale breaking heterogeneity to event-scale rip discrimination. Across the seven-group camera-held-out panel, CRNN accuracy averaged **54.21%**, with Horace at **28.04%** against a **91.6%** held-out Spilling-prevalence benchmark. On the United States tide subset, BHI was higher in the low than high water-level tercile (**1.180** versus **0.940**; camera-day bootstrap 95% CI **[0.111, 0.369]**), and Currituck same-date catalog fractions followed **0.270 / 0.231 / 0.186** across low/mid/high terciles. This condition-scale structure did not translate into successful rip ranking: clip-level BHI AUROC was **0.471**, WebCOOS was **~0.52**, and RipVIS was **~0.41**. Leak-safe video–physics fusion remained strongly camera dependent (**~58.4%** mean under the 5-epoch protocol; Horace **73.5%**; tmmc **17.2%**) and cannot be compared causally with the 20-epoch video benchmark. Visual VWBT breaker labels likewise should not be treated as interchangeable with Iribarren regimes. The resulting contribution is a validity envelope and evaluation checklist for shore-video machine learning, not a state-of-the-art rip-current detector: environmental organization of an optical cue is insufficient evidence of transferable event-scale hazard discrimination.
+This study evaluated shore-video wave-breaking inference through three validity tests on a public collection of 9,000 labelled clips: camera-held-out transfer, visual-hydraulic construct alignment, and transfer from condition-scale breaking heterogeneity to event-scale rip discrimination. The tests were designed so that each could fail independently, and each was read against baselines that make the raw numbers interpretable. The principal conclusions are as follows.
+
+1. Classification skill does not transfer reliably across cameras. Mean leave-one-camera-out accuracy was 54.21% across seven camera groups, and Horace fell to 28.04%, 63.6 percentage points below its own 91.6% majority-class baseline despite near-perfect image-quality pass rates. Majority baselines are required to interpret raw accuracy; a high score at a skewed camera can hide the absence of transferable skill.
+
+2. Optical breaking heterogeneity is tidally organized at the condition scale. On the United States subset, mean BHI was higher in the low than the high water-level tercile (1.180 versus 0.940), with a camera-day bootstrap 95% confidence interval of [0.111, 0.369] for the contrast. Currituck same-date rip-catalog fractions followed the same ordering (0.270, 0.231, 0.186 across low, middle, and high terciles).
+
+3. Condition-scale structure did not yield event-scale rip discrimination. Clip-level AUROC was 0.471 on Currituck same-date labels, WebCOOS ranking reached 0.52, and RipVIS video-level ranking was 0.41. A geometry check traced the failure to structural over-calling by the foam-gap feature (precision 0.43 at recall 0.74).
+
+4. Visual breaker labels are not interchangeable with Iribarren regimes. Camera-inverted slopes placed every clip below the surging threshold (maximum $\xi_0$ 1.07, no clip at or above 2), while the Point Reyes camera is labelled 98.7% Surging. The two taxonomies answer different questions.
+
+5. Video-physics fusion did not remove camera dependence. Under a matched 5-epoch schedule the fusion mean was 57.5% against a video-only mean of 54.1%, a +3.4 percentage point gain that was strongly camera dependent (rising to 90.3% at Horace, falling to 15.2% at tmmc). The apparent gain redistributes skill across cameras rather than improving them uniformly.
+
+The resulting product is a validity envelope and an evaluation practice. Environmental organization of an optical cue is not evidence of transferable event-scale hazard discrimination, and fusion with physical covariates is not a remedy for visual domain shift, within the tested cameras, labels, and scales. Models and indices of this kind should be deployed for rip-current assessment only after the three tests used here are passed at the deployment site.
+
+---
 
 ## 6. Data availability
 
-- VWBT-9000: https://doi.org/10.6084/m9.figshare.28814993 (Yin et al., 2025; *Scientific Data* descriptor DOI 10.1038/s41597-025-06005-5)
-- RipVIS: https://huggingface.co/datasets/Irikos/RipVIS
-- WebCOOS: https://webcoos.org/ (registration)
-- ERA5: https://cds.climate.copernicus.eu/
-- NOAA CO-OPS: public APIs
+VWBT-9000 is available at https://doi.org/10.6084/m9.figshare.28814993 (dataset descriptor: Yin et al., 2025, https://doi.org/10.1038/s41597-025-06005-5). RipVIS is available at https://huggingface.co/datasets/Irikos/RipVIS. WebCOOS products are available at https://webcoos.org/ under registration. ERA5 is available from the Copernicus Climate Data Store. NOAA CO-OPS water-level predictions are available through public APIs.
 
 ## 7. Code availability
 
-Analysis code and processed result summaries supporting this study are publicly available at https://github.com/Coucou2016/SurfHazard-VWBT-wave-breaking. Access to the underlying source datasets is described in the Data availability section.
+Analysis code and processed result summaries supporting this study are available at https://github.com/Coucou2016/SurfHazard-VWBT-wave-breaking. Access to the underlying source datasets follows the Data availability section.
+
+---
+
+## Figure captions
+
+**Fig. 1.** Study framework. Domain, construct, and scale validity tests applied to VWBT breaker clips, water-level joins, and independent rip labels.
+
+**Fig. 2.** Leave-one-camera-out CRNN accuracy relative to held-out majority-class baselines, with camera-level view covariates.
+
+**Fig. 3.** Tide-conditioned Breaking Heterogeneity Index and Currituck same-date rip-catalog fraction across water-level terciles.
+
+**Fig. 4.** RipVIS foam-gap geometry check against instance masks: intersection over union, precision, and recall across thresholds.
+
+**Fig. 5.** Iribarren construct check. Visual VWBT classes compared with regimes implied by the offshore Iribarren number in Eq. (2).
+
+**Fig. 6.** Matched 5-epoch leave-one-camera-out accuracy by camera for video-only and video-physics fusion arms, with held-out majority baselines.
 
 ---
 
 ## References
 
-Battjes, J. A. (1974). Surf Similarity. *Coastal Engineering Proceedings*, 1(14), 26. https://doi.org/10.9753/icce.v14.26
+Battjes, J. A. (1974). Surf similarity. *Coastal Engineering Proceedings*, 1(14), 26. https://doi.org/10.9753/icce.v14.26
 
-Bruneau, N., Castelle, B., Bonneton, P., Pedreros, R., Almar, R., Bonneton, N., … Capo, S. (2009). Field observations of an evolving rip current on a meso-macrotidal well-developed inner bar and rip morphology. *Continental Shelf Research*, 29, 1650–1662. https://doi.org/10.1016/j.csr.2009.05.005
+Bruneau, N., Castelle, B., Bonneton, P., Pedreros, R., Almar, R., Bonneton, N., Bretel, P., Parisot, J.-P., & Sénéchal, N. (2009). Field observations of an evolving rip current on a meso-macrotidal well-developed inner bar and rip morphology. *Continental Shelf Research*, 29(14), 1650–1662. https://doi.org/10.1016/j.csr.2009.05.005
 
 Bruneau, N., Bertin, X., Castelle, B., & Bonneton, P. (2014). Tide-induced flow signature in rip currents on a meso-macrotidal beach. *Ocean Modelling*, 74, 53–59. https://doi.org/10.1016/j.ocemod.2013.12.002
 
@@ -216,15 +229,21 @@ Casper, A., Nuss, E. S., Baker, C. M., Moulton, M., & Dusek, G. (2024). Assessin
 
 Castelle, B., Scott, T., Brander, R. W., & McCarroll, R. J. (2016). Rip current types, circulation and hazard. *Earth-Science Reviews*, 163, 1–21. https://doi.org/10.1016/j.earscirev.2016.09.008
 
+Castelle, B., Dehez, J., Savy, J.-P., Liquet, S., & Carayon, D. (2025). Semi-empirical forecast modelling of rip-current and shore-break wave hazards. *Natural Hazards and Earth System Sciences*, 25(7), 2379–2397. https://doi.org/10.5194/nhess-25-2379-2025
+
+Català-Gonell, A., Soriano-González, J., Sánchez-García, E., Criado-Sudau, F. F., Oliver-Sansó, J., Kozlov, V., Alibabaei, K., Lisani, J. L., & Fernández-Mora, À. (2026). Oriented object detection for complex hydrodynamic features: A multi-platform rip current identification system. *EGUsphere* (preprint). https://doi.org/10.5194/egusphere-2026-1138
+
 de Silva, A., Mori, I., Dusek, G., Davis, J., & Pang, A. (2021). Automated rip current detection with region based convolutional neural networks. *Coastal Engineering*, 166, 103859. https://doi.org/10.1016/j.coastaleng.2021.103859
 
 Dumitriu, A., Tatui, F., Miron, A., Ralhan, A., Ionescu, R. T., & Timofte, R. (2025). RipVIS: Rip currents video instance segmentation benchmark for beach monitoring and safety. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 3427–3437). https://doi.org/10.1109/cvpr52734.2025.00325
 
 Dusek, G., & Seim, H. (2013). A probabilistic rip current forecast model. *Journal of Coastal Research*, 29(4), 909–925. https://doi.org/10.2112/JCOASTRES-D-12-00118.1
 
-Dusek, G., et al. (2019). WebCAT: Piloting the development of a web camera coastal observing network for diverse applications. *Frontiers in Marine Science*, 6, 353. https://doi.org/10.3389/fmars.2019.00353
+Dusek, G., Hernandez, D., Willis, M., Brown, J. A., Long, J. W., Porter, D. E., & Vance, T. C. (2019). WebCAT: Piloting the development of a web camera coastal observing network for diverse applications. *Frontiers in Marine Science*, 6, 353. https://doi.org/10.3389/fmars.2019.00353
 
-Khan, A. H., de Silva, A., Palinkas, J., Dusek, G., Davis, J., & Pang, A. (2025). RipFinder: real-time rip current detection on mobile devices. *Frontiers in Marine Science*, 12, 1549513. https://doi.org/10.3389/fmars.2025.1549513
+Ishikawa, T., Shimada, R., & Komine, T. (2025). Analysis of rip current generation using AI-based detection data. *Coastal Engineering Proceedings*, 38, 35. https://doi.org/10.9753/icce.v38.papers.35
+
+Khan, A. H., de Silva, A., Palinkas, J., Dusek, G., Davis, J., & Pang, A. (2025). RipFinder: Real-time rip current detection on mobile devices. *Frontiers in Marine Science*, 12, 1549513. https://doi.org/10.3389/fmars.2025.1549513
 
 McGill, S. P., & Ellis, J. T. (2022). Rip current and channel detection using surfcams and optical flow. *Shore & Beach*, 90(1), 50–58. https://doi.org/10.34237/1009015
 
@@ -244,10 +263,14 @@ Shi, H., & Cai, X. (2025). Extrapolability improvement of machine learning-based
 
 Sun, Y., Bian, X., Liu, L., Zhu, D., & Li, Z. (2025). Comprehensive assessment of the effects of environmental factors on low-energy rip currents. *Journal of Geophysical Research: Oceans*, 130(4), e2024JC022214. https://doi.org/10.1029/2024JC022214
 
+Ullah, I., Dong, C., Liu, Y., Iqbal, M., Meng, X., Ullah, M., Butt, M. K., Fiaz, J., & Guo, L. (2026). A hybrid visual-physical-environmental feature fusion framework for nearshore wave breaking classification using coastal video and ERA5 data. *Ocean Engineering*, 376, 129914. https://doi.org/10.1016/j.oceaneng.2026.129914
+
 van der Grinten, R. M., Christiaanse, J. C., Reniers, A. J. H. M., Taal, M. D., Figlus, J., & Antolínez, J. A. Á. (2025). Wave runup extraction on dissipative beaches: New video-based methods. *Coastal Engineering*, 200, 104757. https://doi.org/10.1016/j.coastaleng.2025.104757
 
 Yin, H., Cai, F., Qi, H., Jiang, C., Liu, J., Cao, H., Sun, Q., & Xiao, J. (2024). Analysis of tidal cycle wave breaking distribution characteristics on a low-tide terrace beach using video imagery segmentation. *Remote Sensing*, 16(24), 4616. https://doi.org/10.3390/rs16244616
 
 Yin, H., Cai, F., Qi, H., Zheng, J., Hui, Z., Wu, C., Liu, G., & Chen, S. (2025). A video dataset for nearshore wave breaking type classification. *Scientific Data*, 12, 1722. https://doi.org/10.1038/s41597-025-06005-5
 
-Zhu, D., et al. (2022). YOLO-Rip: A modified lightweight network for rip currents detection. *Frontiers in Marine Science*, 9, 930478. https://doi.org/10.3389/fmars.2022.930478
+Yun, M., Kim, J., Shin, S., & Do, K. (2026). Objective wave breaker type classification from flume video using 3D CNNs across multiple plane slopes. *Applied Ocean Research*, 176, 105284. https://doi.org/10.1016/j.apor.2026.105284
+
+Zhu, D., Qi, R., Hu, P., Su, Q., Qin, X., & Li, Z. (2022). YOLO-Rip: A modified lightweight network for rip currents detection. *Frontiers in Marine Science*, 9, 930478. https://doi.org/10.3389/fmars.2022.930478

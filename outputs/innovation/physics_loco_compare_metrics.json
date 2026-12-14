@@ -1,0 +1,306 @@
+{
+  "device": "cuda",
+  "epochs": 5,
+  "seed": 42,
+  "phys_standardize": "train_fold_only",
+  "phys_impute": "train_fold_median",
+  "mean_video_only_acc": 0.5409958960443341,
+  "mean_fusion_acc": 0.5749820446865359,
+  "locked_video_loco_mean_20epoch": 0.5421,
+  "locked_horace_20epoch": 0.2804,
+  "results": [
+    {
+      "held_out_camera": "currituck",
+      "valid_acc": 0.6369278510473235,
+      "balanced_acc": 0.6581544513689076,
+      "macro_f1": 0.6281555090607241,
+      "n_valid": 1289,
+      "n_train": 7711,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.45151280062063615,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 425,
+        "1": 582,
+        "2": 282
+      },
+      "delta_vs_majority_pp": 18.54150504266874,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "currituck",
+      "valid_acc": 0.6423584173778123,
+      "balanced_acc": 0.6687976809499846,
+      "macro_f1": 0.624352583424292,
+      "n_valid": 1289,
+      "n_train": 7711,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.45151280062063615,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 425,
+        "1": 582,
+        "2": 282
+      },
+      "delta_vs_majority_pp": 19.084561675717616,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "horace",
+      "valid_acc": 0.5825545171339563,
+      "balanced_acc": 0.36688791090784445,
+      "macro_f1": 0.28812399616760925,
+      "n_valid": 642,
+      "n_train": 8358,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.9158878504672897,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 43,
+        "1": 588,
+        "2": 11
+      },
+      "delta_vs_majority_pp": -33.333333333333336,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "horace",
+      "valid_acc": 0.9034267912772586,
+      "balanced_acc": 0.6674912389198103,
+      "macro_f1": 0.5591464847237494,
+      "n_valid": 642,
+      "n_train": 8358,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.9158878504672897,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 43,
+        "1": 588,
+        "2": 11
+      },
+      "delta_vs_majority_pp": -1.2461059190031154,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "huangcuo",
+      "valid_acc": 0.5662824207492796,
+      "balanced_acc": 0.5876938437312517,
+      "macro_f1": 0.5777598270701532,
+      "n_valid": 694,
+      "n_train": 8306,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.4048991354466859,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 281,
+        "1": 215,
+        "2": 198
+      },
+      "delta_vs_majority_pp": 16.138328530259372,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "huangcuo",
+      "valid_acc": 0.5014409221902018,
+      "balanced_acc": 0.5354926405493318,
+      "macro_f1": 0.4657697869439046,
+      "n_valid": 694,
+      "n_train": 8306,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.4048991354466859,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 281,
+        "1": 215,
+        "2": 198
+      },
+      "delta_vs_majority_pp": 9.654178674351588,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "jennette",
+      "valid_acc": 0.3647887323943662,
+      "balanced_acc": 0.43109794087162107,
+      "macro_f1": 0.3686234681860426,
+      "n_valid": 710,
+      "n_train": 8290,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.504225352112676,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 189,
+        "1": 358,
+        "2": 163
+      },
+      "delta_vs_majority_pp": -13.943661971830984,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "jennette",
+      "valid_acc": 0.5619718309859155,
+      "balanced_acc": 0.473161647522731,
+      "macro_f1": 0.45554076969173524,
+      "n_valid": 710,
+      "n_train": 8290,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.504225352112676,
+      "majority_class": "Spilling",
+      "class_counts": {
+        "0": 189,
+        "1": 358,
+        "2": 163
+      },
+      "delta_vs_majority_pp": 5.7746478873239475,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "oakisland",
+      "valid_acc": 0.562157935887412,
+      "balanced_acc": 0.5655519195361577,
+      "macro_f1": 0.5609873203997814,
+      "n_valid": 2558,
+      "n_train": 6442,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.4464425332290852,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 1142,
+        "1": 528,
+        "2": 888
+      },
+      "delta_vs_majority_pp": 11.571540265832681,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "oakisland",
+      "valid_acc": 0.5953870211102423,
+      "balanced_acc": 0.5995292777254249,
+      "macro_f1": 0.6108331316827734,
+      "n_valid": 2558,
+      "n_train": 6442,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.4464425332290852,
+      "majority_class": "Plunging",
+      "class_counts": {
+        "0": 1142,
+        "1": 528,
+        "2": 888
+      },
+      "delta_vs_majority_pp": 14.89444878811571,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "tmmc",
+      "valid_acc": 0.3605150214592275,
+      "balanced_acc": 0.6760869565217391,
+      "macro_f1": 0.2053794722605012,
+      "n_valid": 466,
+      "n_train": 8534,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.9871244635193133,
+      "majority_class": "Surging",
+      "class_counts": {
+        "1": 6,
+        "2": 460
+      },
+      "delta_vs_majority_pp": -62.66094420600859,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "tmmc",
+      "valid_acc": 0.15236051502145923,
+      "balanced_acc": 0.5706521739130435,
+      "macro_f1": 0.12555043522785458,
+      "n_valid": 466,
+      "n_train": 8534,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.9871244635193133,
+      "majority_class": "Surging",
+      "class_counts": {
+        "1": 6,
+        "2": 460
+      },
+      "delta_vs_majority_pp": -83.47639484978541,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "xishawan",
+      "valid_acc": 0.7137447936387732,
+      "balanced_acc": 0.7009730789178734,
+      "macro_f1": 0.6924918895554422,
+      "n_valid": 2641,
+      "n_train": 6359,
+      "video_only": true,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.3778871639530481,
+      "majority_class": "Surging",
+      "class_counts": {
+        "0": 920,
+        "1": 723,
+        "2": 998
+      },
+      "delta_vs_majority_pp": 33.58576296857251,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    },
+    {
+      "held_out_camera": "xishawan",
+      "valid_acc": 0.6679288148428626,
+      "balanced_acc": 0.6790216922308545,
+      "macro_f1": 0.6548743453130986,
+      "n_valid": 2641,
+      "n_train": 6359,
+      "video_only": false,
+      "epochs": 5,
+      "seed": 42,
+      "majority_acc": 0.3778871639530481,
+      "majority_class": "Surging",
+      "class_counts": {
+        "0": 920,
+        "1": 723,
+        "2": 998
+      },
+      "delta_vs_majority_pp": 29.00416508898145,
+      "phys_standardize": "train_fold_only",
+      "phys_impute": "train_fold_median"
+    }
+  ],
+  "note": "Single clean deterministic run (resilient epoch-checkpointed runner, seed 42). currituck video_only reproduced 0.6369 across three independent processes."
+}
